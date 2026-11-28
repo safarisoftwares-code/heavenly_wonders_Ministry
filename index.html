@@ -116,9 +116,7 @@
             font-family: inherit;
             line-height: 1.2;
         }
-        .btn:hover {
-            transform: translateY(-1px);
-        }
+        .btn:hover { transform: translateY(-1px); }
         .btn-primary {
             background: #2c6e49;
             color: #ffffff;
@@ -175,9 +173,7 @@
         .coming-soon-box { border: 2px dashed #c9a227; border-radius: 10px; padding: 1.5rem; background: #f4f7f4; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 
         /* THE FIX: 1 inch (110px) + 2mm (8px) = 118px scroll margin */
-        #home-testimonies, #praise-worship-card {
-            scroll-margin-top: 118px; 
-        }
+        #home-testimonies, #praise-worship-card { scroll-margin-top: 118px; }
 
         /* SUPPORT */
         .support-banner { max-width: 1200px; margin: 0 auto; background: #2c6e49; border-radius: 12px; padding: 4rem 3rem; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
@@ -201,7 +197,6 @@
         @media (max-width: 900px) {
             .notice-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
             .companion-grid, .book-grid, .bottom-grid { grid-template-columns: 1fr !important; gap: 2rem !important; padding: 2rem !important; }
-
             .btn-group { grid-template-columns: repeat(2, 1fr) !important; }
             .footer-tabs { grid-template-columns: repeat(3, 1fr); }
             nav { display: none; }
@@ -291,13 +286,8 @@
             cursor: pointer;
             transition: background 0.2s;
         }
-        .mobile-bottom-nav a:active, .mobile-bottom-nav button:active {
-            background: rgba(255,255,255,0.15);
-        }
-        .mobile-bottom-nav .nav-icon {
-            font-size: 1.3rem;
-            line-height: 1;
-        }
+        .mobile-bottom-nav a:active, .mobile-bottom-nav button:active { background: rgba(255,255,255,0.15); }
+        .mobile-bottom-nav .nav-icon { font-size: 1.3rem; line-height: 1; }
         @media (max-width: 768px) {
             .books-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
             .combined-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
@@ -329,6 +319,8 @@
             background: #3d9970 !important;
             transform: translateY(-1px) !important;
         }
+        /* NOTICE ROTATION */
+        #notice-list li.notice-item { transition: opacity 0.6s ease-in-out; }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2c6e49">
@@ -348,7 +340,6 @@
     </header>
 
     <main>
-        <!-- HERO -->
         <section class="hero container">
             <img src="images/trumpet-angel.png" alt="Floating Angel" class="floating-angel">
             <h1>Heavenly Wonders Ministry</h1>
@@ -359,13 +350,9 @@
                 <a href="#" onclick="scrollToWatch(event)" class="btn btn-outline">Watch</a>
                 <a href="#praise-worship-card" class="btn btn-outline">Listen</a>
             </div>
-            <a href="#about" class="scroll-indicator">
-                <span>Scroll to explore</span>
-                <div class="scroll-arrow"></div>
-            </a>
+            <a href="#about" class="scroll-indicator"><span>Scroll to explore</span><div class="scroll-arrow"></div></a>
         </section>
 
-        <!-- WHAT THIS MINISTRY IS -->
         <section id="about" class="container" style="padding: 6rem 20px; max-width: 850px; margin: 0 auto;">
             <h2 style="color: #ffffff; font-size: 2.2rem; text-align: center; margin-bottom: 0.75rem; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">What This Ministry Is</h2>
             <div class="gold-rule" style="margin-bottom: 2.5rem;"></div>
@@ -373,91 +360,52 @@
             <p style="color: #ffffff; font-size: 1.15rem; line-height: 1.85; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,0.7);">Whether you are studying alone, leading a family, or seeking answers in a difficult season, our prayer is that these resources will anchor you in the truth of Christ and equip you to walk in the victory He has already won.</p>
         </section>
 
-        <!-- BIBLE STUDY COMPANION & LIVE SERVICE -->
         <section id="resources" class="container" style="padding: 4rem 20px;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1100px; margin: 0 auto; align-items: stretch;" class="companion-grid">
-                
-                <!-- LEFT COLUMN -->
                 <div style="display: flex; flex-direction: column; align-items: center; height: 100%;">
                     <div style="background: #ffffff; padding: 1.5rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); width: 100%; margin-bottom: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
-                        <div style="aspect-ratio: 1 / 1.3; width: 100%; overflow: hidden; border-radius: 8px;">
-                            <img src="images/bible_study_helper.png" alt="Bible Study Companion" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-                        </div>
+                        <div style="aspect-ratio: 1 / 1.3; width: 100%; overflow: hidden; border-radius: 8px;"><img src="images/bible_study_helper.png" alt="Bible Study Companion" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
                     </div>
                     <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="btn btn-primary" target="_blank" style="padding: 1rem; display: flex; justify-content: center; width: 100%; font-size: 1.05rem;">Open the Study Helper</a>
                 </div>
-
-                <!-- RIGHT COLUMN -->
                 <div style="display: flex; flex-direction: column; align-items: center; height: 100%;">
                     <div style="background: #ffffff; padding: 1.5rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); width: 100%; margin-bottom: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
-                        <div style="aspect-ratio: 1 / 1.3; width: 100%; overflow: hidden; border-radius: 8px;">
-                            <img src="images/live-service-new.png" alt="Live Service" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-                        </div>
+                        <div style="aspect-ratio: 1 / 1.3; width: 100%; overflow: hidden; border-radius: 8px;"><img src="images/live-service-new.png" alt="Live Service" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
                     </div>
                     <button id="watch-live-button" onclick="document.getElementById('liveModal').style.display='flex'" class="btn btn-primary" style="padding: 1rem; display: flex; justify-content: center; width: 100%; font-size: 1.05rem; cursor: pointer;">Watch Live</button>
                 </div>
-
             </div>
         </section>
 
-        <!-- BOOKS (SIDE BY SIDE) -->
         <section id="book" class="container" style="padding: 5rem 20px;">
             <div style="max-width: 1100px; margin: 0 auto;">
-                <div style="text-align: center; margin-bottom: 3rem;">
-                    <h2 style="color: #ffffff; font-size: 2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">The Books</h2>
-                    <div class="gold-rule" style="margin-top: 0.75rem;"></div>
-                </div>
-
+                <div style="text-align: center; margin-bottom: 3rem;"><h2 style="color: #ffffff; font-size: 2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">The Books</h2><div class="gold-rule" style="margin-top: 0.75rem;"></div></div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch;" class="books-grid">
-                    
-                    <!-- LEFT: WALKING IN VICTORY -->
                     <div style="background: #ffffff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 12px 48px rgba(0,0,0,0.15); display: flex; flex-direction: column;">
-                        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;">
-                            <img src="images/book-cover.jpg" alt="Walking in Victory Book Cover" style="width: 100%; height: auto; display: block;">
-                        </div>
+                        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;"><img src="images/book-cover.jpg" alt="Walking in Victory Book Cover" style="width: 100%; height: auto; display: block;"></div>
                         <h3 style="font-size: 1.6rem; color: #1e2f2e; margin-bottom: 0.5rem; line-height: 1.2;">Walking in Victory</h3>
                         <div style="font-size: 1rem; color: #2c6e49; font-weight: 500; margin-bottom: 0.75rem; line-height: 1.4;">Practical Faith for the Battles, Burdens, and Blessings of Life</div>
                         <div style="font-style: italic; color: #1e2f2e; margin-bottom: 1rem;">by Pastor John Ndolo</div>
                         <p style="color: #1e2f2e; font-size: 0.9rem; margin-bottom: 1rem;">Published by Bible Study Programme</p>
                         <p style="color: #1e2f2e; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex-grow: 1;">A 7-chapter journey through the promises of God, designed to help you stand firm when the storm rages.</p>
-                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                            <a href="Walking-in-Victory.pdf" class="btn btn-primary" target="_blank" style="display: inline-flex; flex: 1; justify-content: center;">📖 Read Online</a>
-                            <a href="Walking-in-Victory.pdf" class="btn btn-outline" download style="display: inline-flex; flex: 1; justify-content: center;">Download PDF</a>
-                        </div>
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;"><a href="Walking-in-Victory.pdf" class="btn btn-primary" target="_blank" style="display: inline-flex; flex: 1; justify-content: center;">📖 Read Online</a><a href="Walking-in-Victory.pdf" class="btn btn-outline" download style="display: inline-flex; flex: 1; justify-content: center;">Download PDF</a></div>
                     </div>
-
-                    <!-- RIGHT: FOUNDATIONS OF FAITH -->
                     <div style="background: #ffffff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 12px 48px rgba(0,0,0,0.15); display: flex; flex-direction: column;">
-                        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;">
-                            <img src="images/foundations-cover.jpg" alt="Foundations of Faith Book Cover" style="width: 100%; height: auto; display: block;">
-                        </div>
+                        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;"><img src="images/foundations-cover.jpg" alt="Foundations of Faith Book Cover" style="width: 100%; height: auto; display: block;"></div>
                         <h3 style="font-size: 1.6rem; color: #1e2f2e; margin-bottom: 0.5rem; line-height: 1.2;">Foundations of Faith</h3>
                         <div style="font-size: 1rem; color: #2c6e49; font-weight: 500; margin-bottom: 0.75rem; line-height: 1.4;">Building on the Rock of Christ</div>
                         <div style="font-style: italic; color: #1e2f2e; margin-bottom: 1rem;">by Pastor John Ndolo</div>
                         <p style="color: #1e2f2e; font-size: 0.9rem; margin-bottom: 1rem;">Published by Bible Study Programme</p>
                         <p style="color: #1e2f2e; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex-grow: 1;">A foundational study for every believer, laying out the core truths of the Christian faith.</p>
-                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                            <a href="Foundations-of-Faith.pdf" class="btn btn-primary" target="_blank" style="display: inline-flex; flex: 1; justify-content: center;">📖 Read Online</a>
-                            <a href="Foundations-of-Faith.pdf" class="btn btn-outline" download style="display: inline-flex; flex: 1; justify-content: center;">Download PDF</a>
-                        </div>
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;"><a href="Foundations-of-Faith.pdf" class="btn btn-primary" target="_blank" style="display: inline-flex; flex: 1; justify-content: center;">📖 Read Online</a><a href="Foundations-of-Faith.pdf" class="btn btn-outline" download style="display: inline-flex; flex: 1; justify-content: center;">Download PDF</a></div>
                     </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- LIBRARY -->
         <section id="library" class="container" style="scroll-margin-top: 100px;">
-            <h2 style="color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Scripture Library</h2>
-            <div class="gold-rule"></div>
-            
-            <!-- SEARCH BAR -->
-            <div style="max-width: 500px; margin: 0 auto 2rem auto;">
-                <input type="text" id="librarySearch" placeholder="🔍 Search studies... (e.g., faith, prayer, leadership)" 
-                    style="width: 100%; padding: 1rem 1.25rem; border: 2px solid #c9a227; border-radius: 10px; font-size: 1rem; font-family: inherit; background: #ffffff; color: #1e2f2e; box-sizing: border-box;"
-                    oninput="filterLibrary(this.value)">
-            </div>
-
+            <h2 style="color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Scripture Library</h2><div class="gold-rule"></div>
+            <div style="max-width: 500px; margin: 0 auto 2rem auto;"><input type="text" id="librarySearch" placeholder="🔍 Search studies... (e.g., faith, prayer, leadership)" style="width: 100%; padding: 1rem 1.25rem; border: 2px solid #c9a227; border-radius: 10px; font-size: 1rem; font-family: inherit; background: #ffffff; color: #1e2f2e; box-sizing: border-box;" oninput="filterLibrary(this.value)"></div>
             <div class="library-grid" id="libraryGrid">
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/bible.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-bible-1.jpg" alt="Safari Reference Bible" class="active"><img src="images/lib-bible-2.jpg" alt="Safari Reference Bible" loading="lazy"></div><div class="lib-title">Safari Reference Bible</div><div class="lib-desc">Full WEB + KJV text.</div></a>
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-study-1.jpg" alt="Study Helper" class="active"><img src="images/lib-study-2.jpg" alt="Study Helper" loading="lazy"></div><div class="lib-title">Study Helper</div><div class="lib-desc">The main study application.</div></a>
@@ -470,166 +418,88 @@
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/covenants.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-covenants-1.jpg" alt="Covenants" class="active"></div><div class="lib-title">Covenants</div><div class="lib-desc">God's promises to us.</div></a>
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spirit.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-spirit-1.jpg" alt="Holy Spirit" class="active"></div><div class="lib-title">Holy Spirit</div><div class="lib-desc">Walking in the Spirit.</div></a>
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/prayer.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-prayer-1.jpg" alt="Prayer Warriors" class="active"></div><div class="lib-title">Prayer Warriors</div><div class="lib-desc">The power of prayer.</div></a>
-                
-                <!-- SACRIFICE CARD -->
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/sacrifice.html" class="lib-card" target="_blank">
-                    <div class="lib-image-wrap">
-                        <img src="images/lib-sacrifice-1.jpg" alt="Sacrifice" class="active">
-                    </div>
-                    <div class="lib-title">Sacrifice</div>
-                    <div class="lib-desc">Understanding the ultimate sacrifice.</div>
-                </a>
-
-                <!-- NEW SPOKEN WORD CARD -->
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spokenword.html" class="lib-card" target="_blank">
-                    <div class="lib-image-wrap">
-                        <img src="images/spoken_word.png" alt="The Spoken Word" class="active">
-                    </div>
-                    <div class="lib-title">The Spoken Word</div>
-                    <div class="lib-desc">The Word on Christ's lips and the Prophets'.</div>
-                </a>
-                
+                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/sacrifice.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-sacrifice-1.jpg" alt="Sacrifice" class="active"></div><div class="lib-title">Sacrifice</div><div class="lib-desc">Understanding the ultimate sacrifice.</div></a>
+                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spokenword.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/spoken_word.png" alt="The Spoken Word" class="active"></div><div class="lib-title">The Spoken Word</div><div class="lib-desc">The Word on Christ's lips and the Prophets'.</div></a>
                 <a href="#book" class="lib-card" style="border: 2px solid var(--gold);"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-book-1.jpg" alt="Walking in Victory" class="active"><img src="images/lib-book-2.jpg" alt="Walking in Victory" loading="lazy"></div><div class="lib-title">Walking in Victory</div><div class="lib-desc">The featured book.</div></a>
             </div>
         </section>
 
-        <!-- NOTICE + PRAISE -->
         <section id="notice-board" class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
             <div style="text-align: center; margin-bottom: 2.5rem;"><h2 style="color: #ffffff; font-size: 2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">Life of the Church</h2><div class="gold-rule" style="margin-top: 0.75rem;"></div></div>
             <div class="notice-grid">
                 <div class="notice-card">
-                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Notice Board</h2>
-                    <div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
+                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Notice Board</h2><div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
                     <ul id="notice-list" style="list-style: none; padding: 0; color: #1e2f2e;">
                         <li style="padding: 1.25rem 0; border-bottom: 1px solid #e2ede4;"><strong style="color: #2c6e49;">Sunday Service</strong><br><span style="font-size: 0.9rem;">Join us every Sunday at 10:00 AM for worship and the Word.</span></li>
                         <li style="padding: 1.25rem 0; border-bottom: 1px solid #e2ede4;"><strong style="color: #2c6e49;">Midweek Bible Study</strong><br><span style="font-size: 0.9rem;">Wednesdays at 6:00 PM. Bring your Bible and a friend.</span></li>
                         <li style="padding: 1.25rem 0;"><strong style="color: #2c6e49;">Prayer Night</strong><br><span style="font-size: 0.9rem;">Last Friday of every month at 8:00 PM.</span></li>
                     </ul>
                 </div>
-                <!-- TESTIMONIES CARD -->
                 <div class="notice-card" id="home-testimonies" style="display: flex; flex-direction: column;">
-                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">✝️ Testimonies</h2>
-                    <div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
-                    <div id="homeTestimoniesList" style="flex-grow: 1; min-height: 150px; margin-bottom: 1rem;">
-                        <p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">Loading testimonies...</p>
-                    </div>
+                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">✝️ Testimonies</h2><div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
+                    <div id="homeTestimoniesList" style="flex-grow: 1; min-height: 150px; margin-bottom: 1rem;"><p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">Loading testimonies...</p></div>
                     <a href="testimonies.html" style="display: flex; align-items: center; justify-content: center; width: 100%; margin-top: auto; padding: 0.5rem 1rem; background: #2c6e49; color: #ffffff; border: 2px solid #c9a227; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background='#3d9970'" onmouseout="this.style.background='#2c6e49'">Read All Testimonies →</a>
                 </div>
-
-                <!-- PRAISE & WORSHIP CARD -->
                 <div class="notice-card" id="praise-worship-card">
-                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Praise & Worship</h2>
-                    <div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
+                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Praise & Worship</h2><div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
                     <p style="color: #1e2f2e; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.8;">Lift your spirit with original Afro-Gospel worship from Safari Music. Every song is rooted in Scripture.</p>
-
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
-                        <a href="https://youtu.be/89oCbVYT2Lo" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Damu Yake Yatosha</span>
-                        </a>
-                        <a href="https://youtu.be/IhqN-W514qs" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Angalia Juu</span>
-                        </a>
-                        <a href="https://youtu.be/fClHXO6ix_E" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Mawe Matano</span>
-                        </a>
-                        <a href="https://youtu.be/vE2_cQzBwGQ" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Five Smooth Stones</span>
-                        </a>
-                        <a href="https://youtu.be/GZsnUWM05bY" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Wewe Ni Mungu</span>
-                        </a>
-                        <a href="https://youtu.be/DEiiSQdvKps" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'">
-                            <span style="font-size: 1.2rem;">🎵</span>
-                            <span>Nimeamka Na Shangwe</span>
-                        </a>
+                        <a href="https://youtu.be/89oCbVYT2Lo" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Damu Yake Yatosha</span></a>
+                        <a href="https://youtu.be/IhqN-W514qs" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Angalia Juu</span></a>
+                        <a href="https://youtu.be/fClHXO6ix_E" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Mawe Matano</span></a>
+                        <a href="https://youtu.be/vE2_cQzBwGQ" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Five Smooth Stones</span></a>
+                        <a href="https://youtu.be/GZsnUWM05bY" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Wewe Ni Mungu</span></a>
+                        <a href="https://youtu.be/DEiiSQdvKps" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 0.5rem; background: #e8f5ee; border: 1px solid #2c6e49; border-radius: 8px; color: #1e2f2e; text-decoration: none; font-weight: 600; font-size: 0.75rem; text-align: center; transition: background 0.2s;" onmouseover="this.style.background='#d4ead9'" onmouseout="this.style.background='#e8f5ee'"><span style="font-size: 1.2rem;">🎵</span><span>Nimeamka Na Shangwe</span></a>
                     </div>
-
                     <a href="https://www.youtube.com/@HeavenlyWondersMinistry" target="_blank" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">View All Songs on YouTube →</a>
                 </div>
-
-                <!-- IMAGE COLLECTION CARD -->
                 <div class="notice-card" id="gallery-card" style="display: flex; flex-direction: column; position: relative;">
-                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Image Collection</h2>
-                    <div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
+                    <h2 style="color: #1e2f2e; font-size: 1.5rem; margin-bottom: 0.5rem;">Image Collection</h2><div class="gold-rule" style="margin: 0 0 1.5rem 0;"></div>
                     <div style="position: relative; flex-grow: 1;">
-                        <div id="galleryViewport" style="overflow: hidden; border-radius: 8px;">
-                            <div id="galleryTrack" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-                                <div class="gallery-thumb" style="aspect-ratio: 1 / 1; background: #e8f5ee; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #6b7d73; font-size: 0.7rem; text-align: center; padding: 4px;">No photos yet</div>
-                            </div>
-                        </div>
+                        <div id="galleryViewport" style="overflow: hidden; border-radius: 8px;"><div id="galleryTrack" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;"><div class="gallery-thumb" style="aspect-ratio: 1 / 1; background: #e8f5ee; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #6b7d73; font-size: 0.7rem; text-align: center; padding: 4px;">No photos yet</div></div></div>
                         <button type="button" id="galleryPrev" aria-label="Previous" style="position: absolute; left: -44px; top: 50%; transform: translateY(-50%); background: #2c6e49; color: #fff; border: 2px solid #c9a227; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.3rem; line-height: 1; display: none; box-shadow: 0 2px 8px rgba(0,0,0,0.35); z-index: 10;">&lsaquo;</button>
                         <button type="button" id="galleryNext" aria-label="Next" style="position: absolute; right: -44px; top: 50%; transform: translateY(-50%); background: #2c6e49; color: #fff; border: 2px solid #c9a227; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.3rem; line-height: 1; display: none; box-shadow: 0 2px 8px rgba(0,0,0,0.35); z-index: 10;">&rsaquo;</button>
                     </div>
                     <div id="galleryDots" style="display: flex; justify-content: center; gap: 6px; margin-top: 0.75rem; flex-wrap: wrap;"></div>
-                    <a href="#" id="galleryViewAll" style="display: none; text-align: center; margin-top: 0.75rem; color: #2c6e49; font-weight: 600; font-size: 0.9rem; text-decoration: none;">View All Photos &rarr;</a>
+                    <a href="gallery.html" target="_blank" id="galleryViewAll" style="display: none; text-align: center; margin-top: 0.75rem; color: #2c6e49; font-weight: 600; font-size: 0.9rem; text-decoration: none;">View All Photos &rarr;</a>
                 </div>
-
             </div>
         </section>
 
-        <!-- SUPPORT + NEED PRAYER (SIDE BY SIDE) -->
         <section id="support-prayer-combined" class="container" style="padding: 3rem 20px 5rem 20px;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 0 auto; align-items: stretch;" class="combined-grid">
-                
-                <!-- LEFT: SUPPORT THE MINISTRY -->
                 <div style="background: #2c6e49; border-radius: 16px; padding: 3rem; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: center;">
                     <h2 style="color: #ffffff; font-size: 1.8rem; margin-bottom: 0.75rem;">Support the Ministry</h2>
                     <p style="color: #dfe8e0; font-size: 1rem; line-height: 1.8; margin-bottom: 2rem;">If this ministry has blessed you, you are welcome to partner with us in taking the Word of God further. Your support helps us publish resources and maintain our study tools.</p>
-                    <a href="https://wa.me/254112168732?text=Hello%20Pastor%20John%2C%20I%20would%20like%20to%20support%20the%20ministry." target="_blank" class="btn btn-primary" style="display: inline-flex; padding: 0.65rem 1rem; font-size: 0.9rem; justify-content: center; margin-bottom: 1.5rem;">
-                        📱 WhatsApp to Support
-                    </a>
+                    <a href="https://wa.me/254112168732?text=Hello%20Pastor%20John%2C%20I%20would%20like%20to%20support%20the%20ministry." target="_blank" class="btn btn-primary" style="display: inline-flex; padding: 0.65rem 1rem; font-size: 0.9rem; justify-content: center; margin-bottom: 1.5rem;">📱 WhatsApp to Support</a>
                     <p style="color: #dfe8e0; font-size: 0.85rem; font-style: italic; line-height: 1.6; margin: 0;">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." — 2 Corinthians 9:7</p>
                 </div>
-
-                <!-- RIGHT: NEED PRAYER -->
                 <div style="background: #e8f5ee; border: 2px solid #c9a227; border-radius: 16px; padding: 3rem; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: center;">
                     <div style="font-size: 3rem; margin-bottom: 0.75rem;">🙏</div>
-                    <h2 style="color: #2c6e49; font-size: 1.8rem; margin-bottom: 0.75rem;">Need Prayer?</h2>
-                    <div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
+                    <h2 style="color: #2c6e49; font-size: 1.8rem; margin-bottom: 0.75rem;">Need Prayer?</h2><div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
                     <p style="color: #1e2f2e; font-size: 1rem; line-height: 1.8; margin-bottom: 2rem;">Our team prays over every request. Share yours privately — we would be honored to stand with you in prayer.</p>
-                    <a href="prayer.html" class="btn btn-primary" style="display: inline-flex; padding: 0.65rem 1rem; font-size: 0.9rem; justify-content: center;">
-                        Submit a Prayer Request
-                    </a>
+                    <a href="prayer.html" class="btn btn-primary" style="display: inline-flex; padding: 0.65rem 1rem; font-size: 0.9rem; justify-content: center;">Submit a Prayer Request</a>
                 </div>
-
             </div>
         </section>
 
-        <!-- 3 COLUMN BOTTOM -->
         <section class="container" style="padding: 0 20px 4rem 20px;">
             <div class="bottom-grid">
                 <div id="pastor" class="bottom-card">
-                    <h2>About Pastor John Ndolo</h2>
-                    <div class="gold-rule"></div>
+                    <h2>About Pastor John Ndolo</h2><div class="gold-rule"></div>
                     <p style="color: #1e2f2e; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem;">Pastor John Ndolo has spent years following the Word of God with a focus on practical faith and everyday victory. He believes that Scripture is not just a text to be studied, but a living power meant to transform how we face our battles and burdens.</p>
                     <p style="color: #1e2f2e; font-size: 0.95rem; line-height: 1.7;">He is the author of <em>Foundations of Faith</em> &amp; <em>Walking in Victory</em> and the founder of Heavenly Wonders Ministry, dedicated to equipping believers to stand firm in Christ.</p>
                 </div>
                 <div id="giving" class="bottom-card">
-                    <h2>Tithing & Sacrifice</h2>
-                    <div class="gold-rule"></div>
-                    <div class="coming-soon-box">
-                        <h3 style="color: #c9a227; margin-bottom: 0.75rem; font-size: 1.3rem;">Coming Soon</h3>
-                        <p style="color: #1e2f2e; margin: 0; font-size: 0.95rem;">We are currently setting up secure giving channels for tithes and offerings. Please check back soon, or contact us via the details on the right.</p>
-                    </div>
+                    <h2>Tithing & Sacrifice</h2><div class="gold-rule"></div>
+                    <div class="coming-soon-box"><h3 style="color: #c9a227; margin-bottom: 0.75rem; font-size: 1.3rem;">Coming Soon</h3><p style="color: #1e2f2e; margin: 0; font-size: 0.95rem;">We are currently setting up secure giving channels for tithes and offerings. Please check back soon, or contact us via the details on the right.</p></div>
                 </div>
                 <div id="contact" class="bottom-card">
-                    <h2>Get in Touch</h2>
-                    <div class="gold-rule"></div>
+                    <h2>Get in Touch</h2><div class="gold-rule"></div>
                     <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; flex-grow: 1; justify-content: center;">
-                        <a href="mailto:biblestudyprograme@gmail.com" class="contact-link">
-                            <span style="font-size: 1.2rem;">📧</span> biblestudyprograme@gmail.com
-                        </a>
-                        <a href="mailto:pastorndoloo@gmail.com" class="contact-link">
-                            <span style="font-size: 1.2rem;">📧</span> pastorndoloo@gmail.com
-                        </a>
-                        <a href="https://wa.me/254112168732" target="_blank" class="contact-link">
-                            <span style="font-size: 1.2rem;">📱</span> +254 112 168 732
-                        </a>
+                        <a href="mailto:biblestudyprograme@gmail.com" class="contact-link"><span style="font-size: 1.2rem;">📧</span> biblestudyprograme@gmail.com</a>
+                        <a href="mailto:pastorndoloo@gmail.com" class="contact-link"><span style="font-size: 1.2rem;">📧</span> pastorndoloo@gmail.com</a>
+                        <a href="https://wa.me/254112168732" target="_blank" class="contact-link"><span style="font-size: 1.2rem;">📱</span> +254 112 168 732</a>
                     </div>
                 </div>
             </div>
@@ -638,19 +508,15 @@
 
     <footer>
         <div class="container">
-            
-            <!-- NEWSLETTER SIGNUP -->
             <div style="text-align: center; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
                 <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 0.5rem;">Stay Connected</h3>
                 <p style="color: #dfe8e0; font-size: 0.9rem; margin-bottom: 1rem;">Subscribe to receive ministry updates and new resources.</p>
                 <form id="newsletterForm" onsubmit="submitNewsletter(event)" style="display: flex; gap: 0.5rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap; justify-content: center;">
-                    <input type="email" id="newsletterEmail" required placeholder="Enter your email address" 
-                        style="flex: 1; min-width: 200px; padding: 0.85rem 1rem; border-radius: 8px; border: 2px solid #c9a227; font-family: inherit; font-size: 1rem; background: #ffffff; color: #1e2f2e;">
+                    <input type="email" id="newsletterEmail" required placeholder="Enter your email address" style="flex: 1; min-width: 200px; padding: 0.85rem 1rem; border-radius: 8px; border: 2px solid #c9a227; font-family: inherit; font-size: 1rem; background: #ffffff; color: #1e2f2e;">
                     <button type="submit" style="background: #c9a227; color: #1e2f2e; border: none; padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit;">Subscribe</button>
                 </form>
                 <p id="newsletterMessage" style="margin-top: 0.75rem; font-size: 0.9rem;"></p>
             </div>
-
             <div class="footer-tabs">
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/bible.html" class="footer-tab">Bible</a>
                 <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="footer-tab">Study</a>
@@ -673,10 +539,7 @@
             <div class="footer-bottom">
                 <p>&copy; 2026 Heavenly Wonders Ministry. All rights reserved.</p>
                 <p style="margin-top: 0.5rem;">Built by <a href="https://github.com/safarisoftwares-code" target="_blank">Safari Softwares</a></p>
-                <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">
-                    <a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Service</a> | 
-                    <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
-                </p>
+                <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;"><a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Service</a> | <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a></p>
             </div>
         </div>
     </footer>
@@ -705,28 +568,20 @@
             });
         }
 
-        // --- CUSTOM SCROLL FUNCTIONS ---
-
-        // 2. Watch (Bring Watch Live button to the bottom of the screen)
         function scrollToWatch(event) {
             event.preventDefault();
             const target = document.getElementById('watch-live-button');
             const elementRect = target.getBoundingClientRect().top;
             const absoluteElementTop = elementRect + window.pageYOffset;
-            // Scroll so the bottom of the button sits at the very bottom of the viewport
             const offset = absoluteElementTop - window.innerHeight + target.offsetHeight + 10;
             window.scrollTo({ top: offset, behavior: 'smooth' });
         }
 
-        // Back to Top Button
         const backToTopBtn = document.getElementById('back-to-top');
         if (backToTopBtn) {
             window.addEventListener('scroll', function() {
-                if (window.scrollY > 400) {
-                    backToTopBtn.classList.add('show');
-                } else {
-                    backToTopBtn.classList.remove('show');
-                }
+                if (window.scrollY > 400) backToTopBtn.classList.add('show');
+                else backToTopBtn.classList.remove('show');
             });
             backToTopBtn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -734,7 +589,6 @@
             });
         }
 
-        // Notice Board
         fetch('notices.json?t=' + Date.now())
             .then(res => res.json())
             .then(data => {
@@ -746,15 +600,30 @@
                 }
                 list.innerHTML = data.map(function(n, i) {
                     var isLast = i === data.length - 1;
-                    return '<li style="padding: 1.25rem 0;' + (isLast ? '' : ' border-bottom: 1px solid #e2ede4;') + '">' +
-                        '<strong style="color: #2c6e49;">' + (n.title || '') + '</strong><br>' +
-                        '<span style="font-size: 0.9rem;">' + (n.text || '') + '</span>' +
-                        '</li>';
+                    return '<li style="padding: 1.25rem 0;' + (isLast ? '' : ' border-bottom: 1px solid #e2ede4;') + '"><strong style="color: #2c6e49;">' + (n.title || '') + '</strong><br><span style="font-size: 0.9rem;">' + (n.text || '') + '</span></li>';
                 }).join('');
+                
+                // Auto-Rotation Logic
+                setTimeout(function() {
+                    var items = list.querySelectorAll('li');
+                    if (items.length > 1) {
+                        var idx = 0;
+                        items.forEach(function(item, i) {
+                            item.classList.add('notice-item');
+                            if (i !== 0) item.style.display = 'none';
+                        });
+                        setInterval(function() {
+                            items[idx].style.display = 'none';
+                            idx = (idx + 1) % items.length;
+                            items[idx].style.display = 'block';
+                            items[idx].style.opacity = '0';
+                            setTimeout(function(){ items[idx].style.opacity = '1'; }, 20);
+                        }, 5000);
+                    }
+                }, 100);
             })
             .catch(err => console.log('Notices could not be loaded', err));
 
-        // Image Rotation
         document.querySelectorAll('.lib-image-wrap[data-rotate="true"]').forEach(function(wrap, cardIndex) {
             const imgs = wrap.querySelectorAll('img');
             if (imgs.length < 2) return;
@@ -777,214 +646,105 @@
             });
         }
     </script>
-<!-- LIVE STREAMING MODAL -->
     <div id="liveModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
         <div style="background: #ffffff; border-radius: 16px; padding: 2.5rem; max-width: 400px; width: 90%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
-            <!-- Close Button -->
             <button onclick="document.getElementById('liveModal').style.display='none'" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #1e2f2e;">&times;</button>
-            
-            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem;">Watch Live</h2>
-            <div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
+            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem;">Watch Live</h2><div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
             <p style="color: #1e2f2e; font-size: 0.95rem; margin-bottom: 2rem;">Choose your platform to join the service:</p>
-            
             <div style="display: flex; flex-direction: column; gap: 1rem;">
-                <!-- YouTube -->
-                <div style="display:flex; align-items:stretch; background:#ff0000; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;">
-                    <a id="ytLiveBtn" href="https://www.youtube.com/@HeavenlyWondersMinistry/live" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">▶</span> YouTube Live</a>
-                    <a id="ytLiveBtnNew" href="https://www.youtube.com/@HeavenlyWondersMinistry/live" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a>
-                </div>
-                
-                <!-- Facebook -->
-                <div style="display:flex; align-items:stretch; background:#1877f2; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;">
-                    <a id="fbLiveBtn" href="https://www.facebook.com/HeavenlyWondersMinistry" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">f</span> Facebook Live</a>
-                    <a id="fbLiveBtnNew" href="https://www.facebook.com/HeavenlyWondersMinistry" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a>
-                </div>
-
-                <!-- TV Broadcast -->
-                <div id="tvWrap" style="display:flex; align-items:stretch; background:#2c6e49; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;">
-                <a id="tvLiveBtn" href="#" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">📺</span> TV Broadcast</a>
-                <a id="tvLiveBtnNew" href="#" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a>
-                </div>
-
-                <!-- Back / Close Button -->
-                <button onclick="document.getElementById('liveModal').style.display='none'" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #e2ede4; color: #1e2f2e; border: 1px solid #b3c7b9; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;" onmouseover="this.style.background='#d0dfd3'" onmouseout="this.style.background='#e2ede4'">
-                    ← Back
-                </button>
+                <div style="display:flex; align-items:stretch; background:#ff0000; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;"><a id="ytLiveBtn" href="https://www.youtube.com/@HeavenlyWondersMinistry/live" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">▶</span> YouTube Live</a><a id="ytLiveBtnNew" href="https://www.youtube.com/@HeavenlyWondersMinistry/live" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a></div>
+                <div style="display:flex; align-items:stretch; background:#1877f2; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;"><a id="fbLiveBtn" href="https://www.facebook.com/HeavenlyWondersMinistry" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">f</span> Facebook Live</a><a id="fbLiveBtnNew" href="https://www.facebook.com/HeavenlyWondersMinistry" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a></div>
+                <div id="tvWrap" style="display:flex; align-items:stretch; background:#2c6e49; border-radius:8px; font-weight:bold; font-size:1rem; overflow:hidden;"><a id="tvLiveBtn" href="#" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1rem; color:#fff; text-decoration:none;"><span style="font-size:1.5rem;">📺</span> TV Broadcast</a><a id="tvLiveBtnNew" href="#" target="_blank" title="Open in new tab" style="display:flex; align-items:center; padding:0 1.1rem; color:#fff; text-decoration:none; border-left:1px solid rgba(255,255,255,0.35);">↗</a></div>
+                <button onclick="document.getElementById('liveModal').style.display='none'" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #e2ede4; color: #1e2f2e; border: 1px solid #b3c7b9; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;" onmouseover="this.style.background='#d0dfd3'" onmouseout="this.style.background='#e2ede4'">← Back</button>
             </div>
         </div>
     </div>
 
-    <!-- WATCH & LISTEN MODAL -->
     <div id="watchListenModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
         <div style="background: #ffffff; border-radius: 16px; padding: 2.5rem; max-width: 400px; width: 90%; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
             <button onclick="document.getElementById('watchListenModal').style.display='none'" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #1e2f2e;">&times;</button>
-            
-            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem;">Watch &amp; Listen</h2>
-            <div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
+            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem;">Watch &amp; Listen</h2><div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
             <p style="color: #1e2f2e; font-size: 0.95rem; margin-bottom: 2rem;">Choose what you would like to do:</p>
-            
             <div style="display: flex; flex-direction: column; gap: 1rem;">
-                <!-- Watch Live Option -->
-                <a href="#" onclick="document.getElementById('watchListenModal').style.display='none'; document.getElementById('liveModal').style.display='flex'; return false;" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #2c6e49; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem;">
-                    <span style="font-size: 1.5rem;">📡</span> Watch Live Service
-                </a>
-                
-                <!-- Listen Option -->
-                <a href="#notice-board" onclick="document.getElementById('watchListenModal').style.display='none';" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #c9a227; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem;">
-                    <span style="font-size: 1.5rem;">🎵</span> Listen to Worship
-                </a>
+                <a href="#" onclick="document.getElementById('watchListenModal').style.display='none'; document.getElementById('liveModal').style.display='flex'; return false;" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #2c6e49; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem;"><span style="font-size: 1.5rem;">📡</span> Watch Live Service</a>
+                <a href="#notice-board" onclick="document.getElementById('watchListenModal').style.display='none';" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem; background: #c9a227; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem;"><span style="font-size: 1.5rem;">🎵</span> Listen to Worship</a>
             </div>
         </div>
     </div>
+    
     <script>
         function filterLibrary(query) {
             const cards = document.querySelectorAll('#libraryGrid .lib-card');
             const q = query.toLowerCase().trim();
             cards.forEach(function(card) {
                 const text = card.textContent.toLowerCase();
-                if (q === '' || text.includes(q)) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
+                if (q === '' || text.includes(q)) card.style.display = '';
+                else card.style.display = 'none';
             });
         }
     </script>
-<!-- MOBILE BOTTOM NAVIGATION -->
+
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-            <span class="nav-icon">🏠</span>
-            <span>Home</span>
-        </a>
-        <button onclick="document.getElementById('liveModal').style.display='flex'">
-            <span class="nav-icon">📡</span>
-            <span>Live</span>
-        </button>
-        <a href="#library" onclick="document.getElementById('library').scrollIntoView({behavior: 'smooth'}); return false;">
-            <span class="nav-icon">📖</span>
-            <span>Library</span>
-        </a>
-        <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;">
-            <span class="nav-icon">📧</span>
-            <span>Contact</span>
-        </a>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <button onclick="document.getElementById('liveModal').style.display='flex'"><span class="nav-icon">📡</span><span>Live</span></button>
+        <a href="#library" onclick="document.getElementById('library').scrollIntoView({behavior: 'smooth'}); return false;"><span class="nav-icon">📖</span><span>Library</span></a>
+        <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;"><span class="nav-icon">📧</span><span>Contact</span></a>
     </nav>
-    <script>
-        function copyMpesa() {
-            const number = '+254 112 168 732';
-            navigator.clipboard.writeText(number).then(function() {
-                const btn = document.getElementById('copyBtn');
-                if (btn) {
-                    btn.textContent = '✅ Copied!';
-                    btn.style.background = '#2c6e49';
-                    btn.style.color = '#ffffff';
-                    setTimeout(function() {
-                        btn.textContent = '📋 Copy Number';
-                        btn.style.background = '#c9a227';
-                        btn.style.color = '#1e2f2e';
-                    }, 2000);
-                }
-            }).catch(function(err) {
-                alert('Could not copy. Please select and copy manually: ' + number);
-            });
-        }
-    </script>
+
     <script>
         function submitNewsletter(event) {
             event.preventDefault();
             const email = document.getElementById('newsletterEmail').value;
             const msg = document.getElementById('newsletterMessage');
-            
-            if (!email || !email.includes('@')) {
-                msg.style.color = '#ff6b6b';
-                msg.textContent = 'Please enter a valid email address.';
-                return;
-            }
-            
-            msg.style.color = '#dfe8e0';
-            msg.textContent = 'Subscribing...';
-            
-            fetch('subscribe.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'email=' + encodeURIComponent(email)
-            })
+            if (!email || !email.includes('@')) { msg.style.color = '#ff6b6b'; msg.textContent = 'Please enter a valid email address.'; return; }
+            msg.style.color = '#dfe8e0'; msg.textContent = 'Subscribing...';
+            fetch('subscribe.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=' + encodeURIComponent(email) })
             .then(function(res) { return res.text(); })
             .then(function(text) {
-                if (text.indexOf('Success') !== -1) {
-                    msg.style.color = '#c9a227';
-                    msg.textContent = '✅ Thank you for subscribing!';
-                    document.getElementById('newsletterEmail').value = '';
-                } else {
-                    msg.style.color = '#ff6b6b';
-                    msg.textContent = '❌ ' + text;
-                }
+                if (text.indexOf('Success') !== -1) { msg.style.color = '#c9a227'; msg.textContent = '✅ Thank you for subscribing!'; document.getElementById('newsletterEmail').value = ''; }
+                else { msg.style.color = '#ff6b6b'; msg.textContent = '❌ ' + text; }
             })
-            .catch(function() {
-                msg.style.color = '#ff6b6b';
-                msg.textContent = '❌ Network error. Please try again.';
-            });
+            .catch(function() { msg.style.color = '#ff6b6b'; msg.textContent = '❌ Network error. Please try again.'; });
         }
     </script>
+
     <script>
-        // Load testimonies into homepage card (limit 2)
         fetch('get-testimonies.php?t=' + new Date().getTime())
             .then(function(res) { return res.json(); })
             .then(function(data) {
                 const list = document.getElementById('homeTestimoniesList');
                 if (!list) return;
-                if (!data || data.length === 0) {
-                    list.innerHTML = '<p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">✝️ Testimonies coming soon. Check back to read what God is doing.</p>';
-                    return;
-                }
+                if (!data || data.length === 0) { list.innerHTML = '<p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">✝️ Testimonies coming soon. Check back to read what God is doing.</p>'; return; }
                 let html = '';
-                const limited = data.slice(0, 2); // Max 2 testimonies
-                limited.forEach(function(t) {
+                data.slice(0, 2).forEach(function(t) {
                     html += '<div style="padding: 0.75rem 0; border-bottom: 1px solid #e2ede4;">';
                     html += '<strong style="color: #2c6e49; font-size: 0.9rem;">' + escapeHtml(t.name) + '</strong>';
                     if (t.location) html += ' <span style="color: #6b7d73; font-size: 0.8rem;">(' + escapeHtml(t.location) + ')</span>';
-                    html += '<br><span style="color: #1e2f2e; font-size: 0.85rem; font-style: italic;">"' + escapeHtml(t.testimony).substring(0, 100) + (t.testimony.length > 100 ? '...' : '') + '"</span>';
-                    html += '</div>';
+                    html += '<br><span style="color: #1e2f2e; font-size: 0.85rem; font-style: italic;">"' + escapeHtml(t.testimony).substring(0, 100) + (t.testimony.length > 100 ? '...' : '') + '"</span></div>';
                 });
                 list.innerHTML = html;
             })
-            .catch(function() {
-                document.getElementById('homeTestimoniesList').innerHTML = '<p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">✝️ Testimonies coming soon.</p>';
-            });
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+            .catch(function() { document.getElementById('homeTestimoniesList').innerHTML = '<p style="color: #6b7d73; font-style: italic; font-size: 0.9rem;">✝️ Testimonies coming soon.</p>'; });
+        function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
     </script>
-<!-- TESTIMONY SUBMISSION MODAL -->
+
     <div id="testimonyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px); overflow-y: auto; padding: 2rem 1rem;">
         <div style="background: #ffffff; border-radius: 16px; padding: 2rem; max-width: 500px; width: 100%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin: auto;">
             <button onclick="document.getElementById('testimonyModal').style.display='none'" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #1e2f2e;">&times;</button>
-            
-            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem; text-align: center;">Share Your Testimony</h2>
-            <div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
-            
+            <h2 style="color: #1e2f2e; margin-bottom: 0.5rem; font-size: 1.5rem; text-align: center;">Share Your Testimony</h2><div class="gold-rule" style="margin: 0 auto 1.5rem auto;"></div>
             <form id="testimonyForm">
                 <input type="hidden" name="access_key" value="8200a120-2f3f-45fe-a3f0-aab651d50fb5">
                 <input type="hidden" name="subject" value="New Testimony Submission — Heavenly Wonders Ministry">
-
                 <label style="display:block; font-weight:600; margin-bottom:0.25rem; font-size:0.9rem;">Your Name <span style="color:#c0392b;">*</span></label>
                 <input type="text" name="name" required placeholder="e.g., Mary W." style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; margin-bottom:1rem;">
-
                 <label style="display:block; font-weight:600; margin-bottom:0.25rem; font-size:0.9rem;">Phone Number <span style="color:#c0392b;">*</span></label>
                 <input type="tel" name="phone" required placeholder="e.g., 0712345678" style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; margin-bottom:1rem;">
-
                 <label style="display:block; font-weight:600; margin-bottom:0.25rem; font-size:0.9rem;">Email Address <span style="color:#c0392b;">*</span></label>
                 <input type="email" name="email" required placeholder="you@example.com" style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; margin-bottom:1rem;">
-
                 <label style="display:block; font-weight:600; margin-bottom:0.25rem; font-size:0.9rem;">Location (Optional)</label>
                 <input type="text" name="location" placeholder="e.g., Nairobi, Kenya" style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; margin-bottom:1rem;">
-
                 <label style="display:block; font-weight:600; margin-bottom:0.25rem; font-size:0.9rem;">Your Testimony <span style="color:#c0392b;">*</span></label>
                 <textarea name="testimony" required placeholder="What has God done for you?" style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; margin-bottom:1rem; min-height:100px; resize:vertical;"></textarea>
-
                 <button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer;">Submit Testimony</button>
                 <div id="testimonyMsg" style="margin-top:1rem; text-align:center; font-weight:600;"></div>
             </form>
@@ -996,175 +756,119 @@
             e.preventDefault();
             const btn = this.querySelector('button[type="submit"]');
             const msg = document.getElementById('testimonyMsg');
-            btn.disabled = true;
-            btn.textContent = 'Submitting...';
-            msg.style.display = 'none';
-
+            btn.disabled = true; btn.textContent = 'Submitting...'; msg.style.display = 'none';
             const formData = new FormData(this);
-
-            // 1. Send via Web3Forms
             fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData })
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
-                        // 2. Save to JSON silently
                         fetch('submit-testimony.php', { method: 'POST', body: formData }).catch(() => {});
-                        
-                        msg.style.display = 'block';
-                        msg.style.color = '#2c6e49';
-                        msg.textContent = '🙏 Thank you! Your testimony has been received and will be reviewed.';
-                        this.reset();
-                        setTimeout(() => { document.getElementById('testimonyModal').style.display = 'none'; }, 3000);
-                    } else {
-                        msg.style.display = 'block';
-                        msg.style.color = '#c0392b';
-                        msg.textContent = '❌ ' + (data.message || 'Submission failed.');
-                    }
-                    btn.disabled = false;
-                    btn.textContent = 'Submit Testimony';
+                        msg.style.display = 'block'; msg.style.color = '#2c6e49'; msg.textContent = '🙏 Thank you! Your testimony has been received and will be reviewed.';
+                        this.reset(); setTimeout(() => { document.getElementById('testimonyModal').style.display = 'none'; }, 3000);
+                    } else { msg.style.display = 'block'; msg.style.color = '#c0392b'; msg.textContent = '❌ ' + (data.message || 'Submission failed.'); }
+                    btn.disabled = false; btn.textContent = 'Submit Testimony';
                 })
-                .catch(() => {
-                    msg.style.display = 'block';
-                    msg.style.color = '#c0392b';
-                    msg.textContent = '❌ Network error. Please try again.';
-                    btn.disabled = false;
-                    btn.textContent = 'Submit Testimony';
-                });
+                .catch(() => { msg.style.display = 'block'; msg.style.color = '#c0392b'; msg.textContent = '❌ Network error. Please try again.'; btn.disabled = false; btn.textContent = 'Submit Testimony'; });
         });
     </script>
-<script>
-(function(){
-  fetch('get-live-status.php?t=' + Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(s){
-      var yt = document.getElementById('ytLiveBtn');
-      var ytNew = document.getElementById('ytLiveBtnNew');
-      var fb = document.getElementById('fbLiveBtn');
-      var fbNew = document.getElementById('fbLiveBtnNew');
-      var tv = document.getElementById('tvLiveBtn');
-      var tvNew = document.getElementById('tvLiveBtnNew');
-      var tvWrap = document.getElementById('tvWrap');
-      if (yt && s.youtube && s.youtube.live && s.youtube.url) {
-        yt.href = s.youtube.url; if (ytNew) ytNew.href = s.youtube.url;
-        var ytMode = (s.youtube.mode === 'replay') ? 'replay' : 'live'; yt.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">&#9654;</span> YouTube Live</span> ' + (ytMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
-      }
-      if (fb && s.facebook && s.facebook.live && s.facebook.url) {
-        fb.href = s.facebook.url; if (fbNew) fbNew.href = s.facebook.url;
-        var fbMode = (s.facebook.mode === 'replay') ? 'replay' : 'live'; fb.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">f</span> Facebook Live</span> ' + (fbMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
-      }
-      if (tvWrap) {
-        if (s.tv && s.tv.live && s.tv.url) {
-          tv.href = s.tv.url; if (tvNew) tvNew.href = s.tv.url;
-          tvWrap.style.display = 'flex';
-          var tvMode = (s.tv.mode === 'replay') ? 'replay' : 'live'; tv.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">&#128250;</span> TV Broadcast</span> ' + (tvMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
-        } else {
-          tvWrap.style.display = 'none';
+    
+    <script>
+        (function(){
+          fetch('get-live-status.php?t=' + Date.now())
+            .then(function(r){ return r.json(); })
+            .then(function(s){
+              var yt = document.getElementById('ytLiveBtn'); var ytNew = document.getElementById('ytLiveBtnNew');
+              var fb = document.getElementById('fbLiveBtn'); var fbNew = document.getElementById('fbLiveBtnNew');
+              var tv = document.getElementById('tvLiveBtn'); var tvNew = document.getElementById('tvLiveBtnNew'); var tvWrap = document.getElementById('tvWrap');
+              if (yt && s.youtube && s.youtube.live && s.youtube.url) {
+                yt.href = s.youtube.url; if (ytNew) ytNew.href = s.youtube.url;
+                var ytMode = (s.youtube.mode === 'replay') ? 'replay' : 'live'; yt.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">&#9654;</span> YouTube Live</span> ' + (ytMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
+              }
+              if (fb && s.facebook && s.facebook.live && s.facebook.url) {
+                fb.href = s.facebook.url; if (fbNew) fbNew.href = s.facebook.url;
+                var fbMode = (s.facebook.mode === 'replay') ? 'replay' : 'live'; fb.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">f</span> Facebook Live</span> ' + (fbMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
+              }
+              if (tvWrap) {
+                if (s.tv && s.tv.live && s.tv.url) {
+                  tv.href = s.tv.url; if (tvNew) tvNew.href = s.tv.url; tvWrap.style.display = 'flex';
+                  var tvMode = (s.tv.mode === 'replay') ? 'replay' : 'live'; tv.innerHTML = '<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">&#128250;</span> TV Broadcast</span> ' + (tvMode==='replay' ? '<span style="margin-left:auto;margin-right:12px;background:#c9a227;color:#1e2f2e;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;white-space:nowrap;">&#9654; REPLAY ON</span>' : '<span style="margin-left:auto;margin-right:12px;background:#fff;color:#c00;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:bold;">&#9679; LIVE</span>');
+                } else { tvWrap.style.display = 'none'; }
+              }
+            })
+            .catch(function(e){ console.log('Live status not loaded', e); });
+        })();
+    </script>
+
+    <div id="galleryLightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 10001; align-items: center; justify-content: center;">
+        <button type="button" id="lbClose" aria-label="Close" style="position: absolute; top: 20px; right: 25px; background: none; border: none; color: #fff; font-size: 2.2rem; cursor: pointer;">&times;</button>
+        <button type="button" id="lbPrev" aria-label="Previous" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 2rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer;">&lsaquo;</button>
+        <img id="lbImage" src="" alt="Gallery photo" style="max-width: 90%; max-height: 85%; object-fit: contain; border-radius: 6px;">
+        <button type="button" id="lbNext" aria-label="Next" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 2rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer;">&rsaquo;</button>
+    </div>
+    <script>
+        (function(){
+          var track = document.getElementById('galleryTrack'); var dots = document.getElementById('galleryDots'); var prevBtn = document.getElementById('galleryPrev'); var nextBtn = document.getElementById('galleryNext'); var viewAll = document.getElementById('galleryViewAll'); var lb = document.getElementById('galleryLightbox'); var lbImg = document.getElementById('lbImage');
+          if (!track) return;
+          var photos = []; var page = 0; var PER_PAGE = 4; var lbIndex = 0;
+          function pages(){ return Math.max(1, Math.ceil(photos.length / PER_PAGE)); }
+          function renderDots(){
+            if (!dots) return; dots.innerHTML = '';
+            if (pages() < 2) return;
+            for (var i=0;i<pages();i++){
+              (function(idx){ var d = document.createElement('span'); d.style.cssText = 'width:8px;height:8px;border-radius:50%;background:' + (idx===page?'#2c6e49':'#c9d6cc') + ';cursor:pointer;'; d.onclick = function(){ page = idx; render(); }; dots.appendChild(d); })(i);
+            }
+          }
+          function openLightbox(i){ lbIndex = i; lbImg.src = photos[lbIndex]; lb.style.display = 'flex'; }
+          function render(){
+            if (photos.length === 0){ track.innerHTML = '<div style="grid-column:1/-1; aspect-ratio:4/1; background:#e8f5ee; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#6b7d73; font-size:0.75rem;">Photos coming soon</div>'; if (prevBtn) prevBtn.style.display='none'; if (nextBtn) nextBtn.style.display='none'; if (viewAll) viewAll.style.display='none'; renderDots(); return; }
+            var start = page * PER_PAGE; var slice = photos.slice(start, start + PER_PAGE); track.innerHTML = '';
+            slice.forEach(function(src, i){ var wrap = document.createElement('div'); wrap.style.cssText = 'aspect-ratio:1/1; border-radius:6px; overflow:hidden; cursor:pointer; background:#e8f5ee;'; var img = document.createElement('img'); img.src = src; img.style.cssText = 'width:100%; height:100%; object-fit:cover; display:block;'; img.loading = 'lazy'; wrap.onclick = function(){ openLightbox(start + i); }; wrap.appendChild(img); track.appendChild(wrap); });
+            if (prevBtn) prevBtn.style.display = pages() > 1 ? 'block' : 'none'; if (nextBtn) nextBtn.style.display = pages() > 1 ? 'block' : 'none'; if (viewAll) viewAll.style.display = 'block'; renderDots();
+          }
+          if (prevBtn) prevBtn.onclick = function(){ page = (page - 1 + pages()) % pages(); render(); };
+          if (nextBtn) nextBtn.onclick = function(){ page = (page + 1) % pages(); render(); };
+          if (lb){
+            document.getElementById('lbClose').onclick = function(){ lb.style.display='none'; }; lb.onclick = function(e){ if (e.target === lb) lb.style.display='none'; };
+            document.getElementById('lbPrev').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex]; };
+            document.getElementById('lbNext').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex]; };
+            document.addEventListener('keydown', function(e){ if (lb.style.display !== 'flex') return; if (e.key === 'Escape') lb.style.display = 'none'; if (e.key === 'ArrowLeft'){ lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex]; } if (e.key === 'ArrowRight'){ lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex]; } });
+          }
+          fetch('get-gallery.php?t=' + Date.now())
+            .then(function(r){ return r.json(); })
+            .then(function(list){
+              if (Array.isArray(list)) { photos = list.map(function(item){ return item.full ? item.full : ('gallery/' + item); }); }
+              render();
+            })
+            .catch(function(){ render(); });
+        })();
+    </script>
+    <script>
+    (function(){
+      // Restore garbled chars at runtime (safe: no emojis in this file's source)
+      var fixes = {
+        '\u00F0\u0178\u0152\u2122': '\uD83C\uDF19',  // moon
+        '\u00F0\u0178\u201C\u2013': '\uD83D\uDCD6',  // book
+        '\u00F0\u0178\u201D\u008D': '\uD83D\uDD0D',  // search
+        '\u00E2\u0153\u009D\u00EF\u00B8\u008F': '\u2709\uFE0F',
+        '\u00F0\u0178\u017D\u00B5': '\uD83C\uDFB5',
+        '\u00F0\u0178\u201C\u00B1': '\uD83D\uDCF1',
+        '\u00F0\u0178\u2122\u008F': '\uD83D\uDE4F',
+        '\u00F0\u0178\u201C\u00A7': '\uD83D\uDCE7',
+        '\u00E2\u20AC\u201D': '\u2014',
+        '\u00E2\u2020\u2019': '\u2192',
+        '\u00E2\u2013\u00B6': '\u25B6'
+      };
+      function fixText(node){
+        if (node.nodeType === 3) {
+          var t = node.nodeValue;
+          for (var k in fixes) { t = t.split(k).join(fixes[k]); }
+          if (t !== node.nodeValue) node.nodeValue = t;
+        } else if (node.nodeType === 1) {
+          for (var i=0;i<node.childNodes.length;i++) fixText(node.childNodes[i]);
         }
       }
-    })
-    .catch(function(e){ console.log('Live status not loaded', e); });
-})();
-</script>
-<!-- GALLERY LIGHTBOX -->
-<div id="galleryLightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 10001; align-items: center; justify-content: center;">
-    <button type="button" id="lbClose" aria-label="Close" style="position: absolute; top: 20px; right: 25px; background: none; border: none; color: #fff; font-size: 2.2rem; cursor: pointer;">&times;</button>
-    <button type="button" id="lbPrev" aria-label="Previous" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 2rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer;">&lsaquo;</button>
-    <img id="lbImage" src="" alt="Gallery photo" style="max-width: 90%; max-height: 85%; object-fit: contain; border-radius: 6px;">
-    <button type="button" id="lbNext" aria-label="Next" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 2rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer;">&rsaquo;</button>
-</div>
-<script>
-(function(){
-  var track = document.getElementById('galleryTrack');
-  var dots = document.getElementById('galleryDots');
-  var prevBtn = document.getElementById('galleryPrev');
-  var nextBtn = document.getElementById('galleryNext');
-  var viewAll = document.getElementById('galleryViewAll');
-  var lb = document.getElementById('galleryLightbox');
-  var lbImg = document.getElementById('lbImage');
-  if (!track) return;
-
-  var photos = [];
-  var page = 0;
-  var PER_PAGE = 4;
-  var lbIndex = 0;
-
-  function pages(){ return Math.max(1, Math.ceil(photos.length / PER_PAGE)); }
-
-  function renderDots(){
-    if (!dots) return;
-    dots.innerHTML = '';
-    if (pages() < 2) return;
-    for (var i=0;i<pages();i++){
-      (function(idx){
-        var d = document.createElement('span');
-        d.style.cssText = 'width:8px;height:8px;border-radius:50%;background:' + (idx===page?'#2c6e49':'#c9d6cc') + ';cursor:pointer;';
-        d.onclick = function(){ page = idx; render(); };
-        dots.appendChild(d);
-      })(i);
-    }
-  }
-
-  function openLightbox(i){
-    lbIndex = i;
-    lbImg.src = photos[lbIndex];
-    lb.style.display = 'flex';
-  }
-
-  function render(){
-    if (photos.length === 0){
-      track.innerHTML = '<div style="grid-column:1/-1; aspect-ratio:4/1; background:#e8f5ee; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#6b7d73; font-size:0.75rem;">Photos coming soon</div>';
-      if (prevBtn) prevBtn.style.display='none';
-      if (nextBtn) nextBtn.style.display='none';
-      if (viewAll) viewAll.style.display='none';
-      renderDots();
-      return;
-    }
-    var start = page * PER_PAGE;
-    var slice = photos.slice(start, start + PER_PAGE);
-    track.innerHTML = '';
-    slice.forEach(function(src, i){
-      var wrap = document.createElement('div');
-      wrap.style.cssText = 'aspect-ratio:1/1; border-radius:6px; overflow:hidden; cursor:pointer; background:#e8f5ee;';
-      var img = document.createElement('img');
-      img.src = src;
-      img.style.cssText = 'width:100%; height:100%; object-fit:cover; display:block;';
-      img.loading = 'lazy';
-      wrap.onclick = function(){ openLightbox(start + i); };
-      wrap.appendChild(img);
-      track.appendChild(wrap);
-    });
-    if (prevBtn) prevBtn.style.display = pages() > 1 ? 'block' : 'none';
-    if (nextBtn) nextBtn.style.display = pages() > 1 ? 'block' : 'none';
-    if (viewAll) viewAll.style.display = 'block';
-    renderDots();
-  }
-
-  if (prevBtn) prevBtn.onclick = function(){ page = (page - 1 + pages()) % pages(); render(); };
-  if (nextBtn) nextBtn.onclick = function(){ page = (page + 1) % pages(); render(); };
-
-  if (lb){
-    document.getElementById('lbClose').onclick = function(){ lb.style.display='none'; };
-    lb.onclick = function(e){ if (e.target === lb) lb.style.display='none'; };
-    document.getElementById('lbPrev').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex]; };
-    document.getElementById('lbNext').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex]; };
-    document.addEventListener('keydown', function(e){
-      if (lb.style.display !== 'flex') return;
-      if (e.key === 'Escape') lb.style.display = 'none';
-      if (e.key === 'ArrowLeft'){ lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex]; }
-      if (e.key === 'ArrowRight'){ lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex]; }
-    });
-  }
-
-  fetch('get-gallery.php?t=' + Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(list){
-      if (Array.isArray(list)) {
-        photos = list.map(function(f){ return 'gallery/' + f; });
-      }
-      render();
-    })
-    .catch(function(){ render(); });
-})();
-</script>
+      document.addEventListener('DOMContentLoaded', function(){ fixText(document.body); });
+    })();
+    </script>
 </body>
 </html>
