@@ -4,13 +4,29 @@ header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
 function respond($ok, $msg, $extra = []) {
+    while (ob_get_level() > 0) { @ob_end_clean(); }
+    header_remove('Content-Type');
+    header('Content-Type: application/json');
     echo json_encode(array_merge(['success' => $ok, 'message' => $msg], $extra));
     exit;
+}
+
+function readMeta($file) {
+    if (!file_exists($file)) return ['order' => 'newest', 'photos' => []];
+    $d = json_decode(file_get_contents($file), true);
+    if (!is_array($d)) return ['order' => 'newest', 'photos' => []];
+    if (!isset($d['order'])) $d['order'] = 'newest';
+    if (!isset($d['photos']) || !is_array($d['photos'])) $d['photos'] = [];
+    return $d;
+}
+function writeMeta($file, $data) {
+    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
 }
 
 $authFile = dirname(__DIR__) . '/media-auth.json';
 $galleryDir = __DIR__ . '/gallery/';
 $thumbsDir = $galleryDir . 'thumbs/';
+$metaFile = dirname(__DIR__) . '/gallery-meta.json';
 
 $pass = isset($_POST['password']) ? $_POST['password'] : '';
 if ($pass === '') respond(false, 'No media password provided.');
@@ -61,7 +77,9 @@ if ($action === 'list') {
             $out[] = ['name' => $f, 'time' => filemtime($galleryDir . $f)];
         }
     }
-    usort($out, function($a, $b) { return $b['time'] - $a['time']; });
+    $meta = readMeta($metaFile);
+    $ord = isset($meta['order']) ? $meta['order'] : 'newest';
+    usort($out, function($a, $b) use ($ord) { return ($ord === 'oldest') ? ($a['time'] - $b['time']) : ($b['time'] - $a['time']); });
     $files = array_map(function($item) { return $item['name']; }, $out);
     respond(true, 'OK', ['files' => $files]);
 }
@@ -140,6 +158,41 @@ if ($action === 'delete') {
     if (file_exists($thumbPath)) @unlink($thumbPath);
     
     respond(true, 'Deleted: ' . $name);
+}
+
+if ($action === 'meta_get') {
+    $meta = readMeta($metaFile);
+    respond(true, 'OK', ['meta' => $meta]);
+}
+
+if ($action === 'meta_set') {
+    $name = isset($_POST['file']) ? $_POST['file'] : '';
+    if ($name === '' || strpos($name, '/') !== false || strpos($name, '..') !== false) respond(false, 'Invalid filename.');
+    $meta = readMeta($metaFile);
+    $entry = isset($meta['photos'][$name]) ? $meta['photos'][$name] : [];
+    $entry['caption'] = isset($_POST['caption']) ? substr(trim($_POST['caption']), 0, 200) : '';
+    $entry['pos']     = (isset($_POST['pos']) && in_array($_POST['pos'], ['top','center','bottom'])) ? $_POST['pos'] : 'bottom';
+    $entry['align']   = (isset($_POST['align']) && in_array($_POST['align'], ['left','center','right'])) ? $_POST['align'] : 'center';
+    $entry['size']    = (isset($_POST['size']) && in_array($_POST['size'], ['small','normal','large'])) ? $_POST['size'] : 'normal';
+    $entry['showCaption'] = (isset($_POST['showCaption']) && $_POST['showCaption'] === '1');
+    $entry['visible'] = (isset($_POST['visible']) && $_POST['visible'] === '1');
+    $meta['photos'][$name] = $entry;
+    writeMeta($metaFile, $meta);
+    respond(true, 'Saved for ' . $name, ['entry' => $entry]);
+}
+
+if ($action === 'order_set') {
+    $o = isset($_POST['order']) ? $_POST['order'] : 'newest';
+    if (!in_array($o, ['newest','oldest'])) $o = 'newest';
+    $meta = readMeta($metaFile);
+    $meta['order'] = $o;
+    writeMeta($metaFile, $meta);
+    respond(true, 'Order set to ' . $o);
+}
+
+if ($action === 'order_get') {
+    $meta = readMeta($metaFile);
+    respond(true, 'OK', ['order' => $meta['order']]);
 }
 
 respond(false, 'Unknown action.');

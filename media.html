@@ -197,6 +197,13 @@ button.save:hover { background: var(--action); }
                 <button class="act save" onclick="generateThumbs()" style="background:#2b3a4a; border-color:#2b3a4a;">Generate Thumbnails</button>
             </div>
             <div id="galleryMsg" class="msg"></div>
+            <div style="display:flex; align-items:center; gap:0.6rem; margin-top:0.75rem; flex-wrap:wrap;">
+                <label style="margin:0; font-weight:700; color:#6b7d73; font-size:0.85rem;">Order:</label>
+                <select id="galleryOrderSel" onchange="saveOrder()" style="padding:6px 10px; border-radius:6px; border:1px solid #c9a227; background:#fff; color:#1e2f2e; font-size:0.9rem;">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+            </div>
             <div id="galleryAdminGrid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem; margin-top:1.25rem;"></div>
             <div id="galleryAdminPager" style="display:none; justify-content:center; align-items:center; gap:0.4rem; margin-top:1.25rem; flex-wrap:wrap;"></div>
             <p id="galleryAdminEmpty" style="color:#6b7d73; font-style:italic; font-size:0.85rem; display:none;">No photos yet. Upload the first one above.</p>
@@ -425,7 +432,86 @@ function saveArchive() {
     }).catch(function(){ msg.style.color='#c0392b'; msg.textContent='Error.'; });
 }
 
+function saveOrder() {
+    var sel = document.getElementById('galleryOrderSel');
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!sel || !pass) return;
+    var fd = new FormData();
+    fd.append('password', pass);
+    fd.append('action', 'order_set');
+    fd.append('order', sel.value);
+    fetch('upload-gallery.php', { method: 'POST', body: fd })
+        .then(jsonSafe).then(function(d){
+            if (d.success) {
+                var m = document.getElementById('galleryMsg');
+                m.style.color = '#3d9970';
+                m.textContent = 'Order updated. Reload the public pages to see the change.';
+                galleryPage = 0;
+                loadGalleryAdmin();
+            }
+        }).catch(function(){});
+}
+
+function loadOrder() {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!pass) return;
+    var fd = new FormData();
+    fd.append('password', pass);
+    fd.append('action', 'order_get');
+    fetch('upload-gallery.php', { method: 'POST', body: fd })
+        .then(jsonSafe).then(function(d){
+            if (d.success && d.order) { var sel = document.getElementById('galleryOrderSel'); if (sel) sel.value = d.order; }
+        }).catch(function(){});
+}
+
+function openCaptionEditor(name) {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!pass) return;
+    var fd = new FormData();
+    fd.append('password', pass);
+    fd.append('action', 'meta_get');
+    fetch('upload-gallery.php', { method: 'POST', body: fd })
+        .then(jsonSafe).then(function(d){
+            var p = (d.meta && d.meta.photos && d.meta.photos[name]) ? d.meta.photos[name] : {};
+            document.getElementById('capFile').value = name;
+            document.getElementById('capText').value = p.caption || '';
+            document.getElementById('capPos').value = p.pos || 'bottom';
+            document.getElementById('capAlign').value = p.align || 'center';
+            document.getElementById('capSize').value = p.size || 'normal';
+            document.getElementById('capShow').checked = (p.showCaption === undefined) ? true : p.showCaption;
+            document.getElementById('capVisible').checked = (p.visible === undefined) ? true : p.visible;
+            document.getElementById('capMsg').textContent = '';
+            document.getElementById('captionEditorModal').style.display = 'flex';
+        }).catch(function(){ alert('Could not load photo settings.'); });
+}
+
+function saveCaption() {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    var name = document.getElementById('capFile').value;
+    var msg = document.getElementById('capMsg');
+    if (!pass || !name) { msg.style.color = '#c0392b'; msg.textContent = 'Missing data.'; return; }
+    var fd = new FormData();
+    fd.append('password', pass);
+    fd.append('action', 'meta_set');
+    fd.append('file', name);
+    fd.append('caption', document.getElementById('capText').value);
+    fd.append('pos', document.getElementById('capPos').value);
+    fd.append('align', document.getElementById('capAlign').value);
+    fd.append('size', document.getElementById('capSize').value);
+    fd.append('showCaption', document.getElementById('capShow').checked ? '1' : '0');
+    fd.append('visible', document.getElementById('capVisible').checked ? '1' : '0');
+    msg.style.color = '#6b7d73'; msg.textContent = 'Saving...';
+    fetch('upload-gallery.php', { method: 'POST', body: fd })
+        .then(jsonSafe).then(function(d){
+            if (d.success) {
+                msg.style.color = '#3d9970'; msg.textContent = 'Saved.';
+                setTimeout(function(){ document.getElementById('captionEditorModal').style.display = 'none'; loadGalleryAdmin(); }, 600);
+            } else { msg.style.color = '#c0392b'; msg.textContent = d.message || 'Failed.'; }
+        }).catch(function(){ msg.style.color = '#c0392b'; msg.textContent = 'Network error.'; });
+}
+
 function loadGalleryAdmin() {
+    loadOrder();
     var grid = document.getElementById('galleryAdminGrid');
     if (!grid) return;
     var pass = sessionStorage.getItem('hw_media_pass');
@@ -475,6 +561,11 @@ function renderGalleryAdmin() {
             lb.style.display = 'flex';
         };
 
+        var editBtn = document.createElement('button');
+        editBtn.textContent = 'Edit';
+        editBtn.style.cssText = 'position:absolute; bottom:4px; left:4px; background:#2c6e49; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.75rem; cursor:pointer;';
+        editBtn.onclick = function(e){ e.stopPropagation(); openCaptionEditor(f); };
+
         var btn = document.createElement('button');
         btn.textContent = 'Delete';
         btn.style.cssText = 'position:absolute; bottom:4px; right:4px; background:#c0392b; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.75rem; cursor:pointer;';
@@ -484,6 +575,7 @@ function renderGalleryAdmin() {
         };
         
         wrap.appendChild(img);
+        wrap.appendChild(editBtn);
         wrap.appendChild(btn);
         grid.appendChild(wrap);
     });
@@ -629,5 +721,39 @@ function deletePhoto(name) {
     if (saved) { mediaPassword = saved; showPanel(); }
 })();
 </script>
+
+<!-- CAPTION EDITOR MODAL -->
+<div id="captionEditorModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:10005; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#fff; border-radius:14px; padding:1.75rem; max-width:440px; width:100%; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+        <button type="button" onclick="document.getElementById('captionEditorModal').style.display='none'" style="position:absolute; top:10px; right:14px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#1e2f2e;">&times;</button>
+        <h3 style="margin-bottom:1rem; color:#2c6e49; font-size:1.15rem;">Edit Photo</h3>
+        <input type="hidden" id="capFile">
+        <label style="display:block; font-size:0.8rem; font-weight:700; color:#6b7d73; margin:0.5rem 0 0.3rem;">Caption text</label>
+        <input type="text" id="capText" maxlength="200" placeholder="e.g. Youth Service, Nov 2026" style="width:100%; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; font-family:inherit;">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.6rem; margin-top:0.75rem;">
+            <div><label style="display:block; font-size:0.75rem; font-weight:700; color:#6b7d73; margin-bottom:0.3rem;">Position</label>
+                <select id="capPos" style="width:100%; padding:0.5rem; border:1px solid #e2ede4; border-radius:6px; font-family:inherit;">
+                    <option value="top">Top</option><option value="center">Centre</option><option value="bottom">Bottom</option>
+                </select></div>
+            <div><label style="display:block; font-size:0.75rem; font-weight:700; color:#6b7d73; margin-bottom:0.3rem;">Align</label>
+                <select id="capAlign" style="width:100%; padding:0.5rem; border:1px solid #e2ede4; border-radius:6px; font-family:inherit;">
+                    <option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option>
+                </select></div>
+            <div><label style="display:block; font-size:0.75rem; font-weight:700; color:#6b7d73; margin-bottom:0.3rem;">Size</label>
+                <select id="capSize" style="width:100%; padding:0.5rem; border:1px solid #e2ede4; border-radius:6px; font-family:inherit;">
+                    <option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option>
+                </select></div>
+        </div>
+        <div style="display:flex; gap:1.5rem; margin-top:1rem;">
+            <label style="font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:0.4rem;"><input type="checkbox" id="capShow" checked> Show caption</label>
+            <label style="font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:0.4rem;"><input type="checkbox" id="capVisible" checked> Photo visible on site</label>
+        </div>
+        <div style="display:flex; gap:0.6rem; margin-top:1.25rem;">
+            <button type="button" onclick="saveCaption()" style="flex:1; background:#2c6e49; color:#fff; border:none; padding:0.75rem; border-radius:8px; font-weight:700; cursor:pointer; font-family:inherit;">Save</button>
+            <button type="button" onclick="document.getElementById('captionEditorModal').style.display='none'" style="flex:1; background:#e2ede4; color:#1e2f2e; border:none; padding:0.75rem; border-radius:8px; font-weight:700; cursor:pointer; font-family:inherit;">Cancel</button>
+        </div>
+        <div id="capMsg" style="margin-top:0.75rem; font-size:0.85rem; font-weight:600; min-height:1.2em;"></div>
+    </div>
+</div>
 </body>
 </html>

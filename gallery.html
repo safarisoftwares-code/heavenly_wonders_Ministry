@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Collection — Heavenly Wonders Ministry</title>
+<meta name="description" content="Photos from the life of Heavenly Wonders Ministry.">
+<style>
+:root { --bg:#f4f7f4; --card:#ffffff; --text:#1e2f2e; --border:#e2ede4; --primary:#2c6e49; --action:#3d9970; --gold:#c9a227; --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+[data-theme="dark"] { --bg:#1a2520; --card:#25332b; --text:#dfe8e0; --border:#3b5143; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); line-height:1.7; min-height:100vh; }
+header { position:sticky; top:0; z-index:100; background:var(--card); border-bottom:1px solid var(--border); padding:1rem 0; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.header-content { display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; padding:0 20px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--primary); font-weight:700; font-size:1.1rem; }
+.logo img { height:40px; width:40px; border-radius:50%; }
+.theme-toggle { background:none; border:none; font-size:1.3rem; cursor:pointer; }
+h1 { font-size:2rem; text-align:center; margin:2.5rem 0 0.5rem; }
+.gold-rule { width:60px; height:3px; background:var(--gold); margin:0 auto 1rem; border-radius:2px; }
+.subtitle { text-align:center; color:var(--text); opacity:0.8; margin-bottom:2.5rem; padding:0 20px; }
+.container { max-width:1200px; margin:0 auto; padding:0 20px 4rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1rem; }
+.grid > div { aspect-ratio:1/1; }\n.grid img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; cursor:pointer; display:block; background:var(--border); transition:transform 0.2s, box-shadow 0.2s; }
+.grid img:hover { transform:scale(1.02); box-shadow:0 4px 16px rgba(0,0,0,0.15); }
+.empty { text-align:center; color:var(--text); opacity:0.6; padding:3rem 1rem; font-style:italic; }
+.back-link { display:inline-flex; align-items:center; gap:8px; margin-bottom:1.5rem; color:var(--primary); text-decoration:none; font-weight:600; }
+.back-link:hover { color:var(--action); }
+footer { background:var(--primary); color:#fff; padding:2rem 0; text-align:center; font-size:0.9rem; }
+#lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10001; align-items:center; justify-content:center; }
+#lightbox img { max-width:90%; max-height:85%; object-fit:contain; border-radius:6px; }
+#lbClose { position:absolute; top:20px; right:25px; background:none; border:none; color:#fff; font-size:2.2rem; cursor:pointer; }
+#lbPrev, #lbNext { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:2rem; width:50px; height:50px; border-radius:50%; cursor:pointer; }
+#lbPrev { left:20px; } #lbNext { right:20px; }
+@media (max-width:600px) {
+  .grid { grid-template-columns:repeat(2, 1fr); gap:0.6rem; }
+  h1 { font-size:1.5rem; }
+  #lbPrev, #lbNext { width:40px; height:40px; font-size:1.5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <a href="index.html" class="logo"><img src="images/angel-icon.png" alt="Angel Icon"> Heavenly Wonders</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+<main class="container">
+  <h1>Image Collection</h1>
+  <div class="gold-rule"></div>
+  <p class="subtitle">Moments from the life of Heavenly Wonders Ministry</p>
+  <a href="index.html" class="back-link">&larr; Back to Homepage</a>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" style="display:none;">Photos coming soon.</p>
+</main>
+<footer>&copy; 2026 Heavenly Wonders Ministry. All rights reserved.</footer>
+
+<div id="lightbox">
+  <button id="lbClose">&times;</button>
+  <button id="lbPrev">&lsaquo;</button>
+  <img id="lbImg" src="" alt="Gallery photo">
+  <button id="lbNext">&rsaquo;</button>
+</div>
+
+<script>
+(function(){
+  var photos = [], lbIndex = 0;
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+
+  function openLb(i){ lbIndex = i; lbImg.src = photos[i].full; lb.style.display = 'flex'; }
+
+  fetch('get-gallery.php?t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(list){
+      if (!Array.isArray(list) || list.length === 0) { empty.style.display = 'block'; return; }
+      photos = list.map(function(it){
+        return (typeof it === 'string')
+          ? { name: it, thumb: 'gallery/' + it, full: 'gallery/' + it }
+          : it;
+      });
+      photos.forEach(function(it, i){
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'position:relative; border-radius:8px; overflow:hidden; cursor:pointer; background:var(--border);';
+        var img = document.createElement('img');
+        img.src = it.thumb; img.loading = 'lazy'; img.alt = 'Ministry photo';
+        img.style.cssText = 'display:block; width:100%; height:100%; object-fit:cover;';
+        wrap.appendChild(img);
+        if (it.showCaption !== false && it.caption) {
+          var cap = document.createElement('div');
+          var pos = (it.pos === 'top') ? 'top:0;' : ((it.pos === 'center') ? 'top:50%; transform:translateY(-50%);' : 'bottom:0;');
+          var sz = (it.size === 'small') ? '0.75rem' : ((it.size === 'large') ? '1.05rem' : '0.9rem');
+          var just = (it.align === 'left') ? 'flex-start' : ((it.align === 'right') ? 'flex-end' : 'center');
+          cap.style.cssText = 'position:absolute; left:0; right:0; ' + pos + ' padding:8px 10px; background:linear-gradient(to ' + (it.pos === 'top' ? 'bottom' : 'top') + ', rgba(0,0,0,0.75), rgba(0,0,0,0)) ; color:#fff; font-size:' + sz + '; font-weight:600; line-height:1.3; display:flex; justify-content:' + just + ';';
+          cap.textContent = it.caption;
+          wrap.appendChild(cap);
+        }
+        wrap.onclick = function(){ openLb(i); };
+        grid.appendChild(wrap);
+      });
+    })
+    .catch(function(){ empty.style.display = 'block'; });
+
+  document.getElementById('lbClose').onclick = function(){ lb.style.display='none'; };
+  lb.onclick = function(e){ if (e.target === lb) lb.style.display='none'; };
+  document.getElementById('lbPrev').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex].full; };
+  document.getElementById('lbNext').onclick = function(e){ e.stopPropagation(); lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex].full; };
+  document.addEventListener('keydown', function(e){
+    if (lb.style.display !== 'flex') return;
+    if (e.key === 'Escape') lb.style.display = 'none';
+    if (e.key === 'ArrowLeft'){ lbIndex = (lbIndex - 1 + photos.length) % photos.length; lbImg.src = photos[lbIndex].full; }
+    if (e.key === 'ArrowRight'){ lbIndex = (lbIndex + 1) % photos.length; lbImg.src = photos[lbIndex].full; }
+  });
+
+  var tgl = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme','dark'); tgl.textContent = '☀'; }
+  tgl.onclick = function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    tgl.textContent = dark ? '🌙' : '☀';
+    localStorage.setItem('theme', dark ? 'light' : 'dark');
+  };
+})();
+</script>
+</body>
+</html>

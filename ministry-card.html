@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heavenly Wonders Ministry - Equipment Card</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto:wght@400;700;900&display=swap');
+
+    :root {
+        --primary: #2c6e49;
+        --gold: #c9a227;
+        --dark-blue: #1a365d;
+        --light-blue: #ebf8ff;
+        --text: #1e2f2e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background: #e2e8f0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .ministry-card {
+        width: 100%;
+        max-width: 800px;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 4px solid var(--gold);
+        position: relative;
+    }
+
+    /* HEADER SECTION */
+    .card-header {
+        background: linear-gradient(135deg, var(--dark-blue) 0%, #2c5282 100%);
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+        color: white;
+        border-bottom: 6px solid var(--gold);
+    }
+
+    .header-angel {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        box-shadow: 0 0 15px rgba(201, 162, 39, 0.6);
+        background: white;
+    }
+
+    .header-pastor {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid var(--gold);
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 5vw, 2.8rem) !important;
+        color: var(--gold);
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        margin-bottom: 5px;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .card-subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #e2e8f0;
+        margin-bottom: 15px;
+    }
+
+    .contact-info {
+        font-size: 0.85rem;
+        color: #bee3f8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* MAIN CONTENT */
+    .card-body {
+        padding: 20px;
+        background: #f8fafc;
+    }
+
+    .main-title {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .main-title h2 { color: var(--dark-blue); font-size: 1.4rem; font-weight: 900; }
+    .main-title h3 { color: var(--gold); font-size: 1.1rem; font-weight: 700; margin-top: 5px; }
+    .main-title p { font-size: 0.8rem; color: #718096; margin-top: 5px; font-style: italic; }
+
+    .section-title {
+        background: var(--dark-blue);
+        color: var(--gold);
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+        border-left: 5px solid var(--gold);
+    }
+
+    /* LIST LAYOUT */
+    .equipment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 20px;
+        border: 1px solid #cbd5e0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: white;
+    }
+
+    .list-header {
+        display: grid;
+        grid-template-columns: 40px 1fr 150px;
+        background: #edf2f7;
+        padding: 8px 10px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--dark-blue);
+        border-bottom: 2px solid #cbd5e0;
+    }
+
+    .equipment-item {
+        display: grid;
+        grid-template-columns: 40px 1fr 150px;
+        padding: 8px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+
+    .equipment-item:last-child { border-bottom: none; }
+    .equipment-item:nth-child(even) { background: #f8fafc; }
+
+    .item-no { font-weight: 700; color: #718096; }
+    .item-name { font-weight: 700; color: var(--text); }
+    .item-cost { font-weight: 700; color: var(--primary); text-align: right; }
+
+    /* MOBILE CART HIGHLIGHT BOX */
+    .highlight-box {
+        background: #fefcbf;
+        border: 3px solid var(--gold);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .highlight-title {
+        color: var(--dark-blue);
+        font-weight: 900;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .highlight-price {
+        background: var(--dark-blue);
+        color: var(--gold);
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    
+    .highlight-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: #4a5568;
+    }
+    
+    .highlight-features span::before { content: '✔ '; color: var(--primary); font-weight: bold; }
+
+    /* SUMMARY BOX */
+    .summary-box {
+        background: linear-gradient(to right, var(--primary), #38a169);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        border: 3px solid var(--gold);
+        margin-top: 25px;
+    }
+
+    .summary-title {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    .summary-total {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--gold);
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .summary-sub {
+        font-size: 0.9rem;
+        margin-top: 5px;
+        color: #e2e8f0;
+    }
+
+    /* FOOTER */
+    .card-footer {
+        background: var(--dark-blue);
+        color: white;
+        text-align: center;
+        padding: 20px 15px;
+        font-size: 0.85rem;
+        border-top: 4px solid var(--gold);
+    }
+    .footer-quote {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: var(--gold);
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="ministry-card">
+        
+        <!-- HEADER -->
+        <div class="card-header">
+            <img src="images/angel-icon.png" alt="Angel" class="header-angel" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%23c9a227\'/></svg>'">
+            <img src="images/pastor.jpg" alt="Pastor" class="header-pastor" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%23c9a227\'/></svg>'">
+            
+            <h1 class="card-title">Heavenly Wonders Ministry</h1>
+            <p class="card-subtitle">Proclaiming the Word • Reaching the World</p>
+            
+            <div class="contact-info">
+                <span>✉ heavenlywondersministry@gmail.com</span>
+                <span>✉ studybibleprograme@gmail.com</span>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body">
+            
+            <div class="main-title">
+                <h2>ROAD SIDE PREACHING & LIVE STREAMING</h2>
+                <h3>EQUIPMENT PROCUREMENT LIST</h3>
+                <p>A complete setup for approximately three hours of preaching</p>
+            </div>
+
+            <!-- SECTION 1 -->
+            <div class="section-title">1. Sound and Preaching Equipment</div>
+            <div class="equipment-list">
+                <div class="list-header"><div>No.</div><div>Item</div><div style="text-align:right;">Estimated Cost (KES)</div></div>
+                <div class="equipment-item"><div class="item-no">1</div><div class="item-name">Portable PA Speaker (12-15 inch)</div><div class="item-cost">35,000 – 60,000</div></div>
+                <div class="equipment-item"><div class="item-no">2</div><div class="item-name">Wireless Handheld Microphone</div><div class="item-cost">13,000 – 22,000</div></div>
+                <div class="equipment-item"><div class="item-no">3</div><div class="item-name">Wireless Headset Microphone</div><div class="item-cost">8,000 – 20,000</div></div>
+                <div class="equipment-item"><div class="item-no">4</div><div class="item-name">Audio Mixer (4-6 channels)</div><div class="item-cost">10,000 – 27,000</div></div>
+                <div class="equipment-item"><div class="item-no">5</div><div class="item-name">Speaker Stand (1-2)</div><div class="item-cost">4,000 – 8,000</div></div>
+                <div class="equipment-item"><div class="item-no">6</div><div class="item-name">Microphone Stand</div><div class="item-cost">2,000 – 4,000</div></div>
+                <div class="equipment-item" style="background: #fefcbf; border-top: 2px solid var(--gold);"><div></div><div class="item-name" style="color: var(--dark-blue);">Section Total:</div><div class="item-cost" style="color: var(--dark-blue);">72,000 – 141,000</div></div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="section-title">2. Live-Streaming and Video Equipment</div>
+            <div class="equipment-list">
+                <div class="list-header"><div>No.</div><div>Item</div><div style="text-align:right;">Estimated Cost (KES)</div></div>
+                <div class="equipment-item"><div class="item-no">7</div><div class="item-name">Live-Streaming Camera</div><div class="item-cost">60,000 – 150,000</div></div>
+                <div class="equipment-item"><div class="item-no">8</div><div class="item-name">Laptop (16GB RAM, SSD)</div><div class="item-cost">65,000 – 110,000</div></div>
+                <div class="equipment-item"><div class="item-no">9</div><div class="item-name">Camera Tripod</div><div class="item-cost">5,000 – 12,000</div></div>
+                <div class="equipment-item"><div class="item-no">10</div><div class="item-name">Video Capture Card</div><div class="item-cost">9,500 – 20,000</div></div>
+                <div class="equipment-item"><div class="item-no">11</div><div class="item-name">Mobile Internet Router (4G/5G)</div><div class="item-cost">7,500 – 15,000</div></div>
+                <div class="equipment-item"><div class="item-no">12</div><div class="item-name">LED Video Light</div><div class="item-cost">5,000 – 12,000</div></div>
+                <div class="equipment-item"><div class="item-no">13</div><div class="item-name">Monitoring Headphones</div><div class="item-cost">3,800 – 8,000</div></div>
+                <div class="equipment-item" style="background: #fefcbf; border-top: 2px solid var(--gold);"><div></div><div class="item-name" style="color: var(--dark-blue);">Section Total:</div><div class="item-cost" style="color: var(--dark-blue);">155,800 – 327,000</div></div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="section-title">3. Power, Cables and Accessories</div>
+            <div class="equipment-list">
+                <div class="list-header"><div>No.</div><div>Item</div><div style="text-align:right;">Estimated Cost (KES)</div></div>
+                <div class="equipment-item"><div class="item-no">14</div><div class="item-name">Extension Cable</div><div class="item-cost">2,000 – 5,000</div></div>
+                <div class="equipment-item"><div class="item-no">15</div><div class="item-name">Surge Protector</div><div class="item-cost">1,500 – 4,000</div></div>
+                <div class="equipment-item"><div class="item-no">16</div><div class="item-name">Camera Batteries & Charger</div><div class="item-cost">3,000 – 8,000</div></div>
+                <div class="equipment-item"><div class="item-no">17</div><div class="item-name">Laptop Charger</div><div class="item-cost">2,000 – 5,000</div></div>
+                <div class="equipment-item"><div class="item-no">18</div><div class="item-name">HDMI Cables</div><div class="item-cost">1,000 – 3,000</div></div>
+                <div class="equipment-item"><div class="item-no">19</div><div class="item-name">USB Cables & Adapters</div><div class="item-cost">1,000 – 3,000</div></div>
+                <div class="equipment-item"><div class="item-no">20</div><div class="item-name">Microphone Batteries & Charger</div><div class="item-cost">2,000 – 5,000</div></div>
+                <div class="equipment-item"><div class="item-no">21</div><div class="item-name">Weatherproof Covers</div><div class="item-cost">3,000 – 8,000</div></div>
+                <div class="equipment-item"><div class="item-no">22</div><div class="item-name">Equipment Carrying Cases</div><div class="item-cost">3,000 – 10,000</div></div>
+                <div class="equipment-item" style="background: #fefcbf; border-top: 2px solid var(--gold);"><div></div><div class="item-name" style="color: var(--dark-blue);">Section Total:</div><div class="item-cost" style="color: var(--dark-blue);">18,500 – 51,000</div></div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="section-title">4. Miscellaneous / Additional Accessories</div>
+            <div class="equipment-list" style="margin-bottom: 15px;">
+                <div class="list-header"><div>No.</div><div>Item</div><div style="text-align:right;">Estimated Cost (KES)</div></div>
+                <div class="equipment-item"><div class="item-no">27</div><div class="item-name">Mobile Evangelism Cart (with Canopy)</div><div class="item-cost">100,000</div></div>
+                <div class="equipment-item" style="background: #fefcbf; border-top: 2px solid var(--gold);"><div></div><div class="item-name" style="color: var(--dark-blue);">Section Total:</div><div class="item-cost" style="color: var(--dark-blue);">100,000</div></div>
+            </div>
+
+            <!-- HIGHLIGHT CART DETAILS -->
+            <div class="highlight-box">
+                <div class="highlight-title">
+                    <span>27. Mobile Evangelism Cart Details</span>
+                    <span class="highlight-price">KSh 100,000</span>
+                </div>
+                <div class="highlight-features">
+                    <span>Strong hand cart with raised wire mesh</span>
+                    <span>Pitched roof for rain drainage</span>
+                    <span>Branded waterproof tent</span>
+                    <span>Rain skirt up to half the wheels</span>
+                    <span>Foldable balancing stand</span>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="summary-box">
+                <div class="summary-title">Overall Budget Summary</div>
+                <div class="summary-total">KSh 548,300 – 739,300</div>
+                <div class="summary-sub">Suggested Working Budget: <strong>KSh 600,000</strong></div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="card-footer">
+            <p class="footer-quote">"Equipping for Impact in the Corners of the World"</p>
+            <p>📞 +254 112 168 732 | ✉ pastorndoloo@gmail.com</p>
+        </div>
+    </div>
+
+</body>
+</html>
