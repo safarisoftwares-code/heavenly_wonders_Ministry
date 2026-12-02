@@ -1,63 +1,338 @@
 <!DOCTYPE html>
-</html>
-</body>
-<style>
-/* Neumorphic Login Styles */
-.neu-btn { transition: all 0.2s ease; }
-.neu-btn:hover { background: #3b8b5e !important; box-shadow: inset 6px 6px 15px rgba(0,0,0,0.2) !important; transform: scale(0.98); }
-.neu-input:focus { box-shadow: inset 10px 10px 20px #c5cbd0, inset -10px -10px 20px #ffffff !important; }
-.eye-btn:hover { color: #2c6e49 !important; }
-</style>
-<style>
-/* Neumorphic Login Styles */
-.neu-btn { transition: all 0.3s ease; }
-.neu-btn:hover { color: #2c6e49 !important; background: linear-gradient(135deg, #ffffff 0%, #eef2f5 100%) !important; box-shadow: 8px 8px 20px #c5cbd0, -8px -8px 20px #ffffff, inset 0 0 0 2px #2c6e49 !important; }
-.neu-input { box-sizing: border-box !important; transition: all 0.3s ease; }
-.neu-input:focus { box-shadow: inset 10px 10px 20px #c5cbd0, inset -10px -10px 20px #ffffff !important; }
-.eye-btn:hover { color: #2c6e49 !important; }
-</style>
-<style>
-/* Neumorphic Login Styles */
-.neu-btn { transition: all 0.3s ease; }
-.neu-btn:hover { color: #2c6e49 !important; background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%) !important; box-shadow: 8px 8px 20px #b8c0c8, -8px -8px 20px #ffffff, inset 0 0 0 2px #2c6e49 !important; transform: scale(0.98); }
-.neu-input { box-sizing: border-box !important; transition: all 0.3s ease; }
-.neu-input:focus { box-shadow: inset 10px 10px 20px #b8c0c8, inset -10px -10px 20px #ffffff !important; }
-.eye-btn:hover { color: #2c6e49 !important; }
-</style>
-<style>
-/* Neumorphic 3D Styles */
-.neu-input { box-sizing: border-box !important; transition: all 0.3s ease; }
-.neu-input:focus { box-shadow: inset 12px 12px 24px #b0b8c0, inset -12px -12px 24px #ffffff !important; }
-.neu-btn { transition: all 0.2s ease; }
-.neu-btn:hover { color: #2c6e49 !important; box-shadow: 8px 8px 20px #a0a8b0, -8px -8px 20px #ffffff, inset 0 0 0 2px #2c6e49 !important; transform: scale(0.98); }
-.neu-btn:active { box-shadow: inset 8px 8px 16px #a0a8b0, inset -8px -8px 16px #ffffff !important; }
-.eye-btn:hover { color: #2c6e49 !important; }
-</style>
-<style>
-/* Pure Neumorphism */
-.neu-input { box-sizing: border-box !important; transition: all 0.3s ease; }
-.neu-input:focus { box-shadow: inset 8px 8px 16px #b8c2cc, inset -8px -8px 16px #ffffff !important; }
-.neu-btn { transition: all 0.2s ease; }
-.neu-btn:hover { box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff !important; transform: translateY(-2px); }
-.neu-btn:active { box-shadow: inset 8px 8px 16px #b8c2cc, inset -8px -8px 16px #ffffff !important; transform: translateY(0); }
-.eye-btn:hover { color: #2c6e49 !important; }
-</style>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly Wonders Admin</title>
+
+    <style>
+        /* ============================================================
+           BASE / THEME
+           ============================================================ */
+        :root {
+            --primary: #2c6e49;
+            --primary-dark: #1e4f34;
+            --accent: #c9a227;
+            --bg: #eef2f5;
+            --card-bg: #ffffff;
+            --text: #2b3a4a;
+            --muted: #6b7d73;
+            --border: #e2ede4;
+            --danger: #c0392b;
+            --success: #3d9970;
+            --warn: #e67e22;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* The dashboard area after login — same dazzling neumorphic canvas as login */
+        #dashScreen {
+            min-height: 100vh;
+            background: #eef2f5;
+        }
+
+        /* ============================================================
+           NEUMORPHIC LOGIN ELEMENTS
+           ============================================================ */
+        .neu-input { box-sizing: border-box !important; transition: all 0.3s ease; }
+        .neu-input:focus { box-shadow: inset 8px 8px 16px #b8c2cc, inset -8px -8px 16px #ffffff !important; }
+        .neu-btn { transition: all 0.2s ease; }
+        .neu-btn:hover { box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff !important; transform: translateY(-2px); }
+        .neu-btn:active { box-shadow: inset 8px 8px 16px #b8c2cc, inset -8px -8px 16px #ffffff !important; transform: translateY(0); }
+        .eye-btn:hover { color: #2c6e49 !important; }
+
+        /* ============================================================
+           DASHBOARD HEADER
+           ============================================================ */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            padding: 1.1rem 1.75rem;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 10px 30px rgba(44,110,73,0.25);
+        }
+        .header h1 {
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+        }
+        /* Constrain the angel icon so it can't render at full resolution */
+        .header img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 10px;
+            background: #ffffff;
+            object-fit: cover;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.28); }
+
+        /* ============================================================
+           TABS
+           ============================================================ */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem 0 1.5rem;
+            background: var(--bg);
+            border-bottom: 2px solid var(--border);
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1rem;
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* ============================================================
+           TAB PANELS — CRITICAL: hide inactive panels
+           ============================================================ */
+        .tab-content { padding: 2rem 1.75rem; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .panel-title {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin: 0 0 1.25rem 0;
+            font-weight: 800;
+        }
+
+        /* ============================================================
+           FORMS
+           ============================================================ */
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin: 0.75rem 0 0.35rem;
+        }
+        input[type="text"],
+        input[type="url"],
+        input[type="password"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44,110,73,0.15);
+        }
+        textarea { min-height: 110px; resize: vertical; }
+
+        /* Primary action button */
+        .primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 0.75rem;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+        .primary:hover { background: var(--primary-dark); }
+        .primary:active { transform: translateY(1px); }
+
+        /* ============================================================
+           TWO-COLUMN GRID (Sermons tab)
+           ============================================================ */
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 820px) {
+            .grid2 { grid-template-columns: 1fr; }
+        }
+
+        /* ============================================================
+           LIST ITEMS / CARDS — Dazzling white, raised (matches login card)
+           ============================================================ */
+        .item {
+            background: #ffffff;
+            border: none;
+            border-left: 4px solid var(--primary);
+            border-radius: 20px;
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1rem;
+            /* Same dual neumorphic shadow as the login card — dazzling white, lifted */
+            box-shadow: 8px 8px 20px #b8c2cc, -8px -8px 20px #ffffff;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .item:hover {
+            box-shadow: 12px 12px 26px #b8c2cc, -12px -12px 26px #ffffff;
+            transform: translateY(-2px);
+        }
+        .item.pending {
+            border-left-color: var(--warn);
+            background: #fffaf2;
+            box-shadow: 8px 8px 20px #b8c2cc, -8px -8px 20px #ffffff;
+        }
+        .item strong { color: var(--text); font-size: 1rem; }
+        .item .body {
+            margin: 0.5rem 0;
+            color: #3a4a5a;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .item .detail {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin: 0.2rem 0;
+        }
+        .item .actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================
+           BADGES
+           ============================================================ */
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+        .badge-approved { background: #e3f5ec; color: var(--success); }
+        .badge-pending { background: #fdf0e0; color: var(--warn); }
+
+        /* ============================================================
+           BUTTONS: DELETE / APPROVE
+           ============================================================ */
+        .btn-delete {
+            background: var(--danger);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-delete:hover { background: #a5322a; }
+
+        .btn-approve {
+            background: var(--success);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-approve:hover { background: #2f7d5a; }
+
+        /* ============================================================
+           EMPTY / MESSAGE STATES — sunken white (matches login input)
+           ============================================================ */
+        .empty {
+            background: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            box-shadow: inset 6px 6px 14px #b8c2cc, inset -6px -6px 14px #ffffff;
+        }
+        .msg {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-height: 1.2em;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 600px) {
+            .header { flex-direction: column; align-items: flex-start; }
+            .tabs { padding: 0.75rem; }
+            .tab-content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
 <div id="loginScreen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #eef2f5; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 9999;">
     <!-- Background Raised Circles -->
     <div style="position: absolute; top: 8%; left: 8%; width: 140px; height: 140px; background: #eef2f5; border-radius: 50%; box-shadow: 20px 20px 40px #b8c2cc, -20px -20px 40px #ffffff;"></div>
     <div style="position: absolute; bottom: 12%; right: 10%; width: 90px; height: 90px; background: #eef2f5; border-radius: 50%; box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff;"></div>
-    
+
     <!-- 1. Raised Modal Card -->
     <div style="position: relative; background: #eef2f5; border-radius: 40px; padding: 3.5rem 2.5rem; width: 100%; max-width: 380px; text-align: center; box-shadow: 25px 25px 50px #b8c2cc, -25px -25px 50px #ffffff; z-index: 1;">
-        
+
         <!-- 2. Raised Icon Area -->
         <div style="width: 100px; height: 100px; background: #eef2f5; border-radius: 50%; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: center; box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff;">
             <img src="images/angel-icon.png" alt="Heavenly Wonders" style="width: 60px; height: 60px; border-radius: 50%;">
         </div>
-        
+
         <h2 style="color: #2b3a4a; font-size: 1.6rem; margin-bottom: 0.5rem; font-weight: 800; letter-spacing: 0.5px;">Welcome</h2>
         <p style="color: #7a8b9a; font-size: 0.9rem; margin-bottom: 2.5rem;">Login to continue your journey</p>
-        
+
         <div style="display: flex; flex-direction: column; gap: 1.5rem; text-align: left;">
             <div>
                 <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #7a8b9a; margin-bottom: 0.5rem; margin-left: 1rem;">Admin Password</label>
@@ -67,16 +342,17 @@
                     <button class="eye-btn" type="button" onclick="togglePass()" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.2rem; color: #7a8b9a; transition: color 0.2s;">&#128065;</button>
                 </div>
             </div>
-            
+
             <!-- 3. Login Area: Raised Button -->
             <button onclick="doLogin()" class="neu-btn" style="width: 100%; padding: 1.2rem; margin-top: 1rem; background: #eef2f5; color: #2c6e49; border: none; border-radius: 20px; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 8px 8px 16px #b8c2cc, -8px -8px 16px #ffffff;">
                 Login
             </button>
         </div>
-        
+
         <div id="loginMsg" style="margin-top: 1rem; font-size: 0.9rem; min-height: 1.2em; font-weight: 700;"></div>
     </div>
 </div>
+
 <div id="dashScreen" style="display:none;">
     <div class="header">
         <h1><img src="images/angel-icon.png" alt=""> Heavenly Wonders Admin</h1>
@@ -93,7 +369,7 @@
     <div class="tab-content">
         <div id="tab-notices" class="tab-panel active">
             <h2 class="panel-title">Notice Board</h2>
-            
+
             <!-- SUB-TABS -->
             <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2ede4; padding-bottom:0.75rem;">
                 <button class="tab-btn active" id="notice-add-btn" onclick="showNoticeSub('add')" style="font-size:0.9rem;">➕ Add Notice</button>
@@ -472,13 +748,13 @@ function loadSubscribers() {
         var html = '<div style="margin-bottom:1rem;"><strong style="color:var(--primary);">Total: ' + data.length + ' subscribers</strong></div>';
         html += data.map(function(s, i) {
             var isSuspended = s.status === 'suspended';
-            var badge = isSuspended 
-                ? '<span class="badge badge-pending">SUSPENDED</span>' 
+            var badge = isSuspended
+                ? '<span class="badge badge-pending">SUSPENDED</span>'
                 : '<span class="badge badge-approved">ACTIVE</span>';
             return '<div class="item ' + (isSuspended ? 'pending' : '') + '">' +
                 '<strong>' + esc(s.email) + '</strong> ' + badge +
                 '<div class="actions">' +
-                    (isSuspended 
+                    (isSuspended
                         ? '<button class="btn-approve" onclick="manageSubscriber(' + i + ', &quot;activate&quot;)">Activate</button>'
                         : '<button class="btn-approve" style="background:#e67e22;" onclick="manageSubscriber(' + i + ', &quot;suspend&quot;)">Suspend</button>') +
                     '<button class="btn-delete" onclick="manageSubscriber(' + i + ', &quot;delete&quot;)">Delete</button>' +

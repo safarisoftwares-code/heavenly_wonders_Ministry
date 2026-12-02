@@ -1,13 +1,42 @@
-# Private config — NEVER push these
+# === SECURITY: NEVER commit these ===
 private-config.php
 media-auth.json
 live-status.json
-prayers.json
-sermons.json
-testimonies.json
-subscribers.json
+read-config.php
+check-config.php
+fix-bom.php
+fix-config-bom.php
+bomtest.php
+repair-upload.php
 
-# System files
-.DS_Store
+# === Data files that only live on server ===
+*.json
+!package.json
+
+# === Large files ===
+*.zip
+*.pdf
+Audio/
+audio/
+gallery/
+images/
+
+# === Backups ===
+_backup_*
+_backup_*/
+_diag_*
+_diag_*/
+_*_old_*.html
+_*_old_*.php
+index-backup.html
+index_from_live.html
+
+# === Local build intermediates ===
+_new_*.html
+_new_*.php
+*.ps1
+
+# === Windows artifacts ===
+*.lnk
 Thumbs.db
-*.log
+Desktop.ini

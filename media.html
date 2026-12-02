@@ -26,6 +26,11 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 .top-tab { flex: 1; padding: 1rem; border: none; background: transparent; font-family: inherit; font-size: 1rem; font-weight: 700; color: #6b7d73; border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .top-tab:hover { background: var(--pale); color: var(--primary); }
 .top-tab.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(44,110,73,0.3); }
+#tab-btn-stream { background: #e6f0fb; color: #1e2f2e; }
+#tab-btn-gallery { background: #fdf6e3; color: #1e2f2e; }
+#tab-btn-music { background: #f0e6ea; color: #1e2f2e; }
+.top-tab:hover { filter: brightness(0.95); }
+.top-tab.active { background: var(--primary) !important; color: #fff !important; }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
 .card h2 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.85rem; padding-bottom: 0.45rem; border-bottom: 2px solid var(--gold); }
@@ -118,6 +123,9 @@ button.save:hover { background: var(--action); }
         <button class="top-tab" id="tab-btn-gallery" onclick="switchMainTab('gallery')">
             🖼️ Photo Gallery
         </button>
+        <button class="top-tab" id="tab-btn-music" onclick="switchMainTab('music')">
+            🎵 Music
+        </button>
     </div>
 
     <!-- STREAM TAB -->
@@ -166,9 +174,7 @@ button.save:hover { background: var(--action); }
                 <div id="preview-facebook" class="preview-empty" style="display:none;">Paste a Facebook URL to preview.</div>
                 <div id="preview-tv" class="preview-empty" style="display:none;">Paste a TV stream URL to preview.</div>
             </div>
-        </div>
-
-        <div class="card">
+        </div><div class="card">
             <h2>Settings</h2>
             <div class="settings-row">
                 <div>
@@ -209,6 +215,45 @@ button.save:hover { background: var(--action); }
             <p id="galleryAdminEmpty" style="color:#6b7d73; font-style:italic; font-size:0.85rem; display:none;">No photos yet. Upload the first one above.</p>
         </div>
     </div>
+
+    <!-- MUSIC TAB -->
+    <div id="view-music" style="display:none;">
+        <div class="card">
+            <h2 style="margin-bottom:0.5rem;">Music Library</h2>
+            <p style="color:#6b7d73; font-size:0.9rem; margin-bottom:1rem;">Upload worship audio. Max 30 MB each. MP3, M4A, WAV, or OGG. The chosen track plays on the homepage when Auto-play is on.</p>
+            <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem;">
+                <input type="file" id="musicFile" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/ogg" multiple style="flex:1; min-width:200px; padding:0.6rem; border:1px solid #e2ede4; border-radius:6px; background:#fff;">
+                <button class="act save" id="musicUploadBtn" onclick="uploadMusic()">Upload Audio</button>
+                <button class="act save" onclick="loadMusicList()" style="background:#2b3a4a; border-color:#2b3a4a;">Refresh List</button>
+            </div>
+            <div id="musicMsg" class="msg"></div>
+            <div id="musicTrackList" style="margin-top:1.25rem;"></div>
+            <p id="musicEmpty" style="color:#6b7d73; font-style:italic; font-size:0.85rem; display:none; margin-top:1rem;">No audio files uploaded yet. Upload the first one above.</p>
+        </div>
+
+        <div class="card">
+            <h2>Playback Settings</h2>
+            <div class="settings-row">
+                <div>
+                    <label style="margin-top:0;">Volume (0 to 100)</label>
+                    <input type="number" id="worshipVolume" min="0" max="100" value="40" style="width:100%; padding:0.6rem; border:2px solid #e2ede4; border-radius:8px;">
+                </div>
+                <div>
+                    <label style="margin-top:0;">Auto-play on load?</label>
+                    <div style="display:flex; align-items:center; gap:10px; padding:0.6rem; background:#fff; border:2px solid #e2ede4; border-radius:8px;">
+                        <input type="checkbox" id="worshipAutoPlay" style="width:20px; height:20px; cursor:pointer;">
+                        <label for="worshipAutoPlay" style="margin:0; cursor:pointer;">Auto-play on load</label>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:1rem;">
+                <label style="margin-top:0;">Current track (plays on homepage)</label>
+                <select id="worshipCurrent" style="width:100%; padding:0.6rem; border:2px solid #e2ede4; border-radius:8px;"></select>
+            </div>
+            <button class="act save" style="margin-top:1rem;" onclick="saveWorshipSettings()">Save Worship Settings</button>
+            <div id="worshipMsg" class="msg"></div>
+        </div>
+    </div>
 </div>
 
 <!-- LIGHTBOX FOR MEDIA PANEL -->
@@ -230,11 +275,18 @@ var galleryPhotos = [];
 function switchMainTab(tab) {
     document.getElementById('tab-btn-stream').classList.toggle('active', tab === 'stream');
     document.getElementById('tab-btn-gallery').classList.toggle('active', tab === 'gallery');
+    document.getElementById('tab-btn-music').classList.toggle('active', tab === 'music');
     document.getElementById('view-stream').style.display = (tab === 'stream') ? 'block' : 'none';
     document.getElementById('view-gallery').style.display = (tab === 'gallery') ? 'block' : 'none';
+    document.getElementById('view-music').style.display = (tab === 'music') ? 'block' : 'none';
     
     if (tab === 'gallery') {
         loadGalleryAdmin();
+    } else if (tab === 'music') {
+        loadWorshipSettings();
+        loadMusicList();
+    } else {
+        loadWorshipSettings();
     }
 }
 
@@ -279,6 +331,34 @@ function doLogout() {
     document.getElementById('loginPass').value='';
 }
 
+function loadWorshipSettings() {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!pass) return;
+    var b = new URLSearchParams(); 
+    b.append('password', pass); 
+    b.append('action', 'get');
+    
+    fetch('save-worship-settings.php?t=' + Date.now(), { method:'POST', body:b })
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+            try {
+                var d = JSON.parse(t.replace(/^\uFEFF/, '').trim());
+                var volEl = document.getElementById('worshipVolume');
+                var autoEl = document.getElementById('worshipAutoPlay');
+                
+                if (volEl && d.volume !== undefined) volEl.value = Math.round(d.volume * 100);
+                if (autoEl && d.autoplay !== undefined) autoEl.checked = (String(d.autoplay) === 'true' || d.autoplay === true || d.autoplay == 1);
+                var curEl = document.getElementById('worshipCurrent');
+                if (curEl && d.current !== undefined) curEl.setAttribute('data-current', d.current);
+                if (window.fillMusicCurrentDropdown) window.fillMusicCurrentDropdown();
+                
+                console.log('WORSHIP SETTINGS LOADED:', d);
+            } catch(e) {
+                console.error('WORSHIP LOAD ERROR:', e, t);
+            }
+        })
+        .catch(function(e){ console.error('WORSHIP FETCH FAILED:', e); });
+}
 function showPanel() {
     document.getElementById('loginScreen').style.display='none';
     document.getElementById('panelScreen').style.display='block';
@@ -716,9 +796,79 @@ function deletePhoto(name) {
         .catch(function(){ alert('Network error.'); });
 }
 
+// MUSIC TAB
+function uploadMusic(){
+    var input=document.getElementById('musicFile');
+    var msg=document.getElementById('musicMsg');
+    var pass=sessionStorage.getItem('hw_media_pass');
+    if(!pass){msg.style.color='#c0392b';msg.textContent='Not logged in.';return;}
+    if(!input.files||input.files.length===0){msg.style.color='#c0392b';msg.textContent='Select an audio file.';return;}
+    var files=Array.prototype.slice.call(input.files);
+    var i=0,ok=0,errors=[];
+    function next(){
+        if(i>=files.length){msg.style.color=(errors.length===0)?'#3d9970':'#c0392b';var s='Uploaded: '+ok+' / '+files.length+'.';if(errors.length)s+=' Errors: '+errors.join(' | ');msg.textContent=s;input.value='';loadMusicList();return;}
+        msg.style.color='#6b7d73';msg.textContent='Uploading '+(i+1)+' of '+files.length+'...';
+        var fd=new FormData();fd.append('password',pass);fd.append('action','upload');fd.append('audio',files[i]);
+        fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){if(d&&d.success)ok++;else errors.push(files[i].name+': '+((d&&d.message)||'unknown'));i++;next();}).catch(function(){errors.push(files[i].name+': network');i++;next();});
+    }
+    next();
+}
+function loadMusicList(){
+    var pass=sessionStorage.getItem('hw_media_pass');if(!pass)return;
+    var list=document.getElementById('musicTrackList');var empty=document.getElementById('musicEmpty');if(!list)return;
+    var fd=new FormData();fd.append('password',pass);fd.append('action','list');
+    fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){
+        if(!d.success){list.innerHTML='';if(empty)empty.style.display='block';return;}
+        var files=d.files||[];var meta=d.meta||{current:'',playlist:[]};
+        list.innerHTML='';
+        if(files.length===0){if(empty)empty.style.display='block';return;}
+        if(empty)empty.style.display='none';
+        var showAll = (window._musicShowAll === true);
+        var visible = showAll ? files : files.slice(0, 3);
+        visible.forEach(function(f){
+            var row=document.createElement('div');
+            row.style.cssText='display:flex;align-items:center;gap:0.5rem;padding:0.6rem;border:1px solid #e2ede4;border-radius:8px;margin-bottom:0.5rem;background:#fff;flex-wrap:wrap;';
+            var isCur=(meta.current===f.name);
+            var nameEl=document.createElement('div');
+            nameEl.style.cssText='flex:1;min-width:180px;font-weight:600;color:#1e2f2e;';
+            nameEl.textContent=f.name;
+            var sizeEl=document.createElement('span');sizeEl.style.cssText='font-size:0.8rem;color:#6b7d73;';sizeEl.textContent=f.sizeHuman||(Math.round(f.size/1024)+' KB');
+            var prev=document.createElement('button');prev.textContent='Preview';prev.className='act save';prev.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;';prev.onclick=function(){previewMusic(f.name);};
+            var setc=document.createElement('button');setc.textContent=isCur?'Current':'Set as Current';setc.className='act save';setc.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;';setc.disabled=isCur;setc.onclick=function(){setMusicCurrent(f.name);};
+            var del=document.createElement('button');del.textContent='Delete';del.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;background:#c0392b;color:#fff;border:none;border-radius:6px;cursor:pointer;';del.onclick=function(){deleteMusic(f.name);};
+            row.appendChild(nameEl);row.appendChild(sizeEl);row.appendChild(prev);row.appendChild(setc);row.appendChild(del);list.appendChild(row);
+        });
+        if (files.length > 5) {
+            var toggle = document.createElement('button');
+            toggle.style.cssText = 'margin-top:0.75rem;padding:0.5rem 1rem;background:#2b3a4a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;';
+            toggle.textContent = showAll ? 'Show only latest 3' : ('Show all ' + files.length + ' tracks');
+            toggle.onclick = function(){ window._musicShowAll = !showAll; loadMusicList(); };
+            list.appendChild(toggle);
+        }
+        if(window.fillMusicCurrentDropdown)window.fillMusicCurrentDropdown(files,meta.current);
+    }).catch(function(e){console.log('Music list failed:',e);});
+}
+function fillMusicCurrentDropdown(files,current){
+    var sel=document.getElementById('worshipCurrent');if(!sel)return;
+    if(!files){var pass=sessionStorage.getItem('hw_media_pass');if(!pass)return;var fd=new FormData();fd.append('password',pass);fd.append('action','list');fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){if(d.success)fillMusicCurrentDropdown(d.files||[],(d.meta&&d.meta.current)||'');}).catch(function(){});return;}
+    var keep=sel.value||sel.getAttribute('data-current')||current||'';
+    sel.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent='-- none --';sel.appendChild(o0);
+    files.forEach(function(f){var o=document.createElement('option');o.value=f.name;o.textContent=f.name;if(f.name===keep)o.selected=true;sel.appendChild(o);});
+    if(current&&!sel.value)sel.value=current;
+}
+window.fillMusicCurrentDropdown=fillMusicCurrentDropdown;
+function setMusicCurrent(name){var sel=document.getElementById('worshipCurrent');if(sel)sel.value=name;var msg=document.getElementById('musicMsg');if(msg){msg.style.color='#3d9970';msg.textContent='Selected: '+name+'. Save to apply.';}}
+function previewMusic(name){var old=document.getElementById('musicPreviewAudio');if(old){old.pause();old.remove();}var a=document.createElement('audio');a.id='musicPreviewAudio';a.controls=true;a.src='audio/'+encodeURIComponent(name)+'?t='+Date.now();a.style.cssText='width:100%;margin-top:0.75rem;';var list=document.getElementById('musicTrackList');if(list&&list.parentNode)list.parentNode.insertBefore(a,list.nextSibling);a.play().catch(function(){});}
+function deleteMusic(name){if(!confirm('Delete '+name+'?'))return;var pass=sessionStorage.getItem('hw_media_pass');var msg=document.getElementById('musicMsg');if(!pass){if(msg){msg.style.color='#c0392b';msg.textContent='Not logged in.';}return;}var fd=new FormData();fd.append('password',pass);fd.append('action','delete');fd.append('file',name);fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){if(d.success){if(msg){msg.style.color='#3d9970';msg.textContent=d.message;}loadMusicList();}else{if(msg){msg.style.color='#c0392b';msg.textContent=d.message||'Delete failed.';}}}).catch(function(){if(msg){msg.style.color='#c0392b';msg.textContent='Network error.';}});}
+// END MUSIC
 (function restore() {
     var saved = sessionStorage.getItem('hw_media_pass');
-    if (saved) { mediaPassword = saved; showPanel(); }
+    if (saved) { 
+        mediaPassword = saved; 
+        showPanel(); 
+        // Directly load worship settings after a tiny delay to ensure DOM is ready
+        setTimeout(loadWorshipSettings, 800);
+    }
 })();
 </script>
 
@@ -755,5 +905,62 @@ function deletePhoto(name) {
         <div id="capMsg" style="margin-top:0.75rem; font-size:0.85rem; font-weight:600; min-height:1.2em;"></div>
     </div>
 </div>
+<script>
+function loadWorshipSettings() {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!pass) return;
+    var b = new URLSearchParams(); 
+    b.append('password', pass); 
+    b.append('action', 'get');
+    
+    fetch('save-worship-settings.php?t=' + Date.now(), { method:'POST', body:b })
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+            try {
+                var d = JSON.parse(t.replace(/^\uFEFF/, '').trim());
+                var volEl = document.getElementById('worshipVolume');
+                var autoEl = document.getElementById('worshipAutoPlay');
+                
+                if (volEl && d.volume !== undefined) {
+                    volEl.value = Math.round(d.volume * 100);
+                }
+                if (autoEl && d.autoplay !== undefined) {
+                    autoEl.checked = (String(d.autoplay) === 'true' || d.autoplay === true || d.autoplay == 1);
+                }
+                console.log('WORSHIP SETTINGS LOADED:', d);
+            } catch(e) {
+                console.error('WORSHIP LOAD ERROR:', e, t);
+            }
+        })
+        .catch(function(e){ console.error('WORSHIP FETCH FAILED:', e); });
+}
+
+function saveWorshipSettings() {
+    var pass = sessionStorage.getItem('hw_media_pass');
+    var msg = document.getElementById('worshipMsg');
+    if (!pass) { msg.textContent = 'Not logged in.'; return; }
+    
+    var vol = Math.round(parseInt(document.getElementById('worshipVolume').value, 10)) / 100;
+    var auto = document.getElementById('worshipAutoPlay').checked;
+    
+    var b = new URLSearchParams(); 
+    b.append('password', pass); 
+    b.append('action', 'save');
+    b.append('volume', vol);
+    b.append('autoplay', auto ? '1' : '0');
+    var curSel = document.getElementById('worshipCurrent');
+    if (curSel && curSel.value) { b.append('current', curSel.value); }
+    
+    fetch('save-worship-settings.php?t=' + Date.now(), { method:'POST', body:b })
+        .then(jsonSafe)
+        .then(function(d) {
+            msg.style.color = d.success ? '#3d9970' : '#c0392b';
+            msg.textContent = d.message;
+        }).catch(function(){ msg.textContent = 'Network error.'; });
+}
+
+// Load settings when panel shows
+
+</script>
 </body>
 </html>
