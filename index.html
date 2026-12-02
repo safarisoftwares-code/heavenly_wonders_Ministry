@@ -382,6 +382,14 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
     z-index: 10;
 }
 </style>
+
+<style id="mobile-images-btn-css">
+    .mobile-only-btn { display: none !important; }
+    @media (max-width: 768px) {
+        .mobile-only-btn { display: inline-flex !important; }
+        .btn-group { grid-template-columns: 1fr !important; gap: 1rem !important; }
+    }
+</style>
 </head>
 <body>
     <header>
@@ -407,6 +415,7 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
                 <a href="#library" class="btn btn-outline">Explore Scripture Library</a>
                 <a href="#" onclick="scrollToWatch(event)" class="btn btn-outline">Watch</a>
                 <a href="#praise-worship-card" class="btn btn-outline">Listen</a>
+                <a href="#gallery-card" class="btn btn-outline mobile-only-btn">Images</a>
             </div>
             <a href="#about" class="scroll-indicator"><span>Scroll to explore</span><div class="scroll-arrow"></div></a>
         </section>
@@ -1021,6 +1030,54 @@ if ('serviceWorker' in navigator) {
     }
   });
 }
+</script>
+<script>
+// AUTO-REFRESH BACKGROUND DATA (Every 60 seconds)
+document.addEventListener('DOMContentLoaded', function() {
+    setInterval(function() {
+        // 1. Refresh Notice Board
+        fetch('notices.json?t=' + Date.now())
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById('notice-list');
+                if (!list || !Array.isArray(data)) return;
+                // Only update if the data actually changed
+                let newHtml = data.map(function(n, i) {
+                    var isLast = i === data.length - 1;
+                    return '<li style="padding: 1.25rem 0;' + (isLast ? '' : ' border-bottom: 1px solid #e2ede4;') + '"><strong style="color: #2c6e49;">' + (n.title || '') + '</strong><br><span style="font-size: 0.9rem;">' + (n.text || '') + '</span></li>';
+                }).join('');
+                if (list.innerHTML !== newHtml) list.innerHTML = newHtml;
+            }).catch(()=>{});
+
+        // 2. Refresh Live Status
+        fetch('get-live-status.php?t=' + Date.now())
+            .then(r => r.json())
+            .then(s => {
+                var yt = document.getElementById('ytLiveBtn');
+                var fb = document.getElementById('fbLiveBtn');
+                var tv = document.getElementById('tvLiveBtn');
+                if (yt && s.youtube && s.youtube.live && s.youtube.url) yt.href = s.youtube.url;
+                if (fb && s.facebook && s.facebook.live && s.facebook.url) fb.href = s.facebook.url;
+                if (tv && s.tv && s.tv.live && s.tv.url) tv.href = s.tv.url;
+            }).catch(()=>{});
+
+        // 3. Refresh Gallery Captions
+        fetch('get-gallery.php?t=' + Date.now())
+            .then(r => r.json())
+            .then(list => {
+                if (Array.isArray(list) && typeof photos !== 'undefined' && Array.isArray(photos) && photos.length > 0) {
+                    var hasChanges = false;
+                    for (var i = 0; i < photos.length; i++) {
+                        if (list[i] && photos[i] && list[i].caption !== photos[i].caption) {
+                            photos[i].caption = list[i].caption;
+                            hasChanges = true;
+                        }
+                    }
+                    if (hasChanges && typeof render === 'function') render();
+                }
+            }).catch(()=>{});
+    }, 120000); // 120,000 milliseconds = 2 minutes
+});
 </script>
 </body>
 </html>
