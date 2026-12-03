@@ -331,6 +331,17 @@
             #notice-add-panel > div > div:nth-child(1) { order: 1; }
             #notice-add-panel > div > div:nth-child(2) { order: 2; }
         }
+        /* TAB SCROLL ARROWS + SCROLLBAR */
+        .tabs-wrap { position: relative; display: flex; align-items: center; }
+        .tabs-wrap .tabs { flex: 1; }
+        .tabs-arrow { background: #2c6e49; color: #fff; border: none; width: 32px; height: 42px; cursor: pointer; font-size: 1.2rem; font-weight: 700; z-index: 10; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .tabs-arrow-left { border-radius: 0 8px 8px 0; margin-right: 4px; }
+        .tabs-arrow-right { border-radius: 8px 0 0 8px; margin-left: 4px; }
+        .tabs-arrow:active { filter: brightness(0.85); }
+        .tabs::-webkit-scrollbar { height: 5px; }
+        .tabs::-webkit-scrollbar-track { background: #e2ede4; border-radius: 3px; }
+        .tabs::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 3px; }
+        .tabs { scrollbar-width: thin; scrollbar-color: #c9a227 #e2ede4; }
     </style>
 </head>
 <body>
@@ -382,14 +393,14 @@
             <button class="logout-btn" onclick="doLogout()">Logout</button>
         </div>
     </div>
-    <div class="tabs">
+    <div class="tabs-wrap"><button type="button" class="tabs-arrow tabs-arrow-left" onclick="scrollTabs(-1)" aria-label="Scroll tabs left" style="display:none;">&lsaquo;</button><div class="tabs" id="tabsRow">
         <button class="tab-btn active" onclick="showTab('notices',this)">&#128226; Notices</button>
         <button class="tab-btn" onclick="showTab('sermons',this)">&#128221; Sermons</button>
         <button class="tab-btn" onclick="showTab('testimonies',this)">&#10013; Testimonies</button>
         <button class="tab-btn" onclick="showTab('prayers',this)">&#128591; Prayers</button>
         <button class="tab-btn" onclick="showTab('subscribers',this)">&#128231; Subscribers</button>
         <button class="tab-btn" onclick="showTab('media',this)">&#127909; Media Access</button>
-    </div>
+    </div><button type="button" class="tabs-arrow tabs-arrow-right" onclick="scrollTabs(1)" aria-label="Scroll tabs right" style="display:none;">&rsaquo;</button></div>
     <div class="tab-content">
         <div id="tab-notices" class="tab-panel active">
             <h2 class="panel-title">Notice Board</h2>
@@ -977,6 +988,36 @@ doLogout = function() {
     if (toggle) toggle.style.display = 'none';
 };
 // ===== END SESSION TIMEOUT =====
+
+function scrollTabs(dir) {
+    var row = document.getElementById('tabsRow');
+    if (!row) return;
+    var firstBtn = row.querySelector('.tab-btn');
+    var step = firstBtn ? (firstBtn.offsetWidth + 8) : 120;
+    row.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+
+function updateTabArrows() {
+    var row = document.getElementById('tabsRow');
+    if (!row) return;
+    var leftArrow = document.querySelector('.tabs-arrow-left');
+    var rightArrow = document.querySelector('.tabs-arrow-right');
+    if (!leftArrow || !rightArrow) return;
+    var isMobile = window.innerWidth <= 600;
+    if (!isMobile) { leftArrow.style.display = 'none'; rightArrow.style.display = 'none'; return; }
+    var canScroll = row.scrollWidth > row.clientWidth + 2;
+    if (!canScroll) { leftArrow.style.display = 'none'; rightArrow.style.display = 'none'; return; }
+    leftArrow.style.display = row.scrollLeft > 2 ? 'block' : 'none';
+    rightArrow.style.display = (row.scrollLeft + row.clientWidth) < (row.scrollWidth - 2) ? 'block' : 'none';
+}
+
+window.addEventListener('load', updateTabArrows);
+window.addEventListener('resize', updateTabArrows);
+document.addEventListener('DOMContentLoaded', function(){
+    var row = document.getElementById('tabsRow');
+    if (row) row.addEventListener('scroll', updateTabArrows);
+    setTimeout(updateTabArrows, 300);
+});
 </script>
 </body>
 </html>
