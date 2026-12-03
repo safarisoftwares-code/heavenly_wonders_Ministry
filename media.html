@@ -87,7 +87,13 @@ button.save:hover { background: var(--action); }
 
 <div class="header">
     <h1>Media Panel <span class="badge">ICT / TV TEAM</span></h1>
-    <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="doLogout()">Logout</button>
+    <div style="display:flex; align-items:center; gap:15px;">
+        <label id="keepAliveWrap" style="display:flex; align-items:center; gap:5px; color:#fff; font-size:0.85rem; cursor:pointer;">
+            <input type="checkbox" id="keepAliveToggle" onchange="toggleKeepAlive(this.checked)" style="width:16px; height:16px; cursor:pointer;">
+            Keep me logged in
+        </label>
+        <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="doLogout()">Logout</button>
+    </div>
 </div>
 
 <div id="loginScreen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #eef2f5; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 9999;">
@@ -226,7 +232,25 @@ button.save:hover { background: var(--action); }
                 <button class="act save" id="musicUploadBtn" onclick="uploadMusic()">Upload Audio</button>
                 <button class="act save" onclick="loadMusicList()" style="background:#2b3a4a; border-color:#2b3a4a;">Refresh List</button>
             </div>
+            <div id="nowPlayingStrip" style="display:none; padding:0.6rem 0.9rem; background:#e8f5ee; border:1px solid #2c6e49; border-radius:8px; margin-bottom:0.75rem; font-size:0.9rem; color:#1e2f2e; align-items:center; gap:0.5rem;">
+                <span>Now playing on homepage: <strong id="nowPlayingName">-</strong></span>
+            </div>
             <div id="musicMsg" class="msg"></div>
+            <div id="uploadProgress" style="display:none; margin-top:0.75rem; display:flex; align-items:center; gap:12px;">
+                <div style="flex:1; background:#e2ede4; border-radius:10px; overflow:hidden; height:24px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+                    <div id="uploadBar" style="background: linear-gradient(90deg, #2c6e49 0%, #3d9970 50%, #c9a227 100%); background-size: 200% auto; height:100%; width:0%; transition:width 0.1s linear; box-shadow: 0 0 10px rgba(201,162,39,0.5);"></div>
+                </div>
+                <div id="uploadPct" style="font-weight:800; font-size:1rem; color:#c9a227; width:45px; text-align:right; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">0%</div>
+            </div>
+            <div id="uploadProgress" style="display:none; margin-top:0.75rem;">
+                <div style="background:#e2ede4; border-radius:8px; overflow:hidden; height:24px; position:relative;">
+                    <div id="uploadBar" style="background:#2c6e49; height:100%; width:0%; transition:width 0.3s;"></div>
+                    <div id="uploadPct" style="position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:0.8rem;">0%</div>
+                </div>
+            </div>
+            <div style="margin:0.75rem 0;">
+                <input type="text" id="musicSearch" placeholder="Search tracks..." oninput="renderMusicFilter()" style="width:100%; padding:0.6rem 0.9rem; border:2px solid #e2ede4; border-radius:8px; font-family:inherit; font-size:0.9rem;">
+            </div>
             <div id="musicTrackList" style="margin-top:1.25rem;"></div>
             <p id="musicEmpty" style="color:#6b7d73; font-style:italic; font-size:0.85rem; display:none; margin-top:1rem;">No audio files uploaded yet. Upload the first one above.</p>
         </div>
@@ -271,6 +295,117 @@ var liveState = { youtube:false, facebook:false, tv:false };
 var galleryPage = 0;
 var GALLERY_PER_PAGE = 10;
 var galleryPhotos = [];
+
+function loadMusicList() {
+    var list = document.getElementById('musicTrackList');
+    if (!list) return;
+    var pass = sessionStorage.getItem('hw_media_pass');
+    if (!pass) return;
+    
+    var fd = new FormData();
+    fd.append('password', pass);
+    fd.append('action', 'list');
+    
+    fetch('upload-music.php?t=' + Date.now(), { method: 'POST', body: fd })
+        .then(r => r.text())
+        .then(t => {
+            try {
+                var d = JSON.parse(t.replace(/^\uFEFF/, '').trim());
+                var files = d.files || [];
+                
+                var searchTerm = '';
+                var searchEl = document.getElementById('musicSearch');
+                if (searchEl && searchEl.value) searchTerm = searchEl.value.toLowerCase().trim();
+                
+                var filtered = searchTerm ? files.filter(function(ff){ return ff.name.toLowerCase().indexOf(searchTerm) !== -1; }) : files;
+                var showAll = (window._musicShowAll === true);
+                var visible = showAll ? filtered : filtered.slice(0, 3);
+                
+                list.innerHTML = '';
+                if (files.length === 0) {
+                    list.innerHTML = '<p style="color:#6b7d73; font-style:italic; font-size:0.85rem;">No audio files uploaded yet. Upload the first one above.</p>';
+                    return;
+                }
+                
+                visible.forEach(function(f) {
+                    var row = document.createElement('div');
+                    row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:0.6rem; border-bottom:1px solid #e2ede4; font-size:0.9rem;';
+                    row.innerHTML = '<span>' + f.name + '</span>' + 
+                        '<div><button onclick="previewMusic(\'' + f.name + '\')" class="act save" style="padding:0.3rem 0.6rem; font-size:0.75rem; margin-right:4px;">Preview</button>' +
+                        '<button onclick="setCurrentMusic(\'' + f.name + '\')" class="act go" style="padding:0.3rem 0.6rem; font-size:0.75rem; margin-right:4px; background:#3d9970; border-color:#3d9970; color:#fff;">Set Current</button>' +
+                        '<button onclick="deleteMusic(\'' + f.name + '\')" class="act go" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Delete</button></div>';
+                    list.appendChild(row);
+                });
+                
+                if (files.length > 3) {
+                    var toggle = document.createElement('button');
+                    toggle.className = 'act save';
+                    toggle.style.marginTop = '0.75rem';
+                    toggle.textContent = showAll ? 'Show only latest 3' : ('Show all ' + files.length + ' tracks');
+                    toggle.onclick = function(){ window._musicShowAll = !showAll; loadMusicList(); };
+                    list.appendChild(toggle);
+                }
+                
+                var nps = document.getElementById('nowPlayingStrip');
+                var npn = document.getElementById('nowPlayingName');
+                if (nps && npn) {
+                    if (d.current) { npn.textContent = d.current; nps.style.display = 'flex'; } else { nps.style.display = 'none'; }
+                }
+            } catch(e) { console.log('List parse error', e); }
+        }).catch(e => console.log('List fetch error', e));
+}
+
+function uploadMusic(){
+    var input=document.getElementById('musicFile');
+    var msg=document.getElementById('musicMsg');
+    var pass=sessionStorage.getItem('hw_media_pass');
+    if(!pass){msg.style.color='#c0392b';msg.textContent='Not logged in.';return;}
+    if(!input.files||input.files.length===0){msg.style.color='#c0392b';msg.textContent='Select an audio file.';return;}
+    var files=Array.prototype.slice.call(input.files);
+    var i=0,ok=0,errors=[];
+    
+    function next(){
+        if(i>=files.length){
+            msg.style.color=(errors.length===0)?'#3d9970':'#c0392b';
+            var s='Uploaded: '+ok+' / '+files.length+'.';
+            if(errors.length)s+=' Errors: '+errors.join(' | ');
+            msg.textContent=s;
+            input.value='';
+            var prog=document.getElementById('uploadProgress'); if(prog) prog.style.display='none';
+            loadMusicList();
+            return;
+        }
+        
+        msg.style.color='#6b7d73';msg.textContent='Uploading '+(i+1)+' of '+files.length+'...';
+        
+        var prog=document.getElementById('uploadProgress'); if(prog) prog.style.display='flex';
+        var bar=document.getElementById('uploadBar'); if(bar) bar.style.width='0%';
+        var pct=document.getElementById('uploadPct'); if(pct) pct.textContent='0%';
+        
+        var fd=new FormData();fd.append('password',pass);fd.append('action','upload');fd.append('audio',files[i]);
+        
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'upload-music.php', true);
+        xhr.upload.onprogress = function(e) {
+            if (e.lengthComputable) {
+                var percentComplete = Math.round((e.loaded / e.total) * 100);
+                if(bar) bar.style.width = percentComplete + '%';
+                if(pct) pct.textContent = percentComplete + '%';
+            }
+        };
+        xhr.onload = function() {
+            try {
+                var d = JSON.parse(xhr.responseText.replace(/^\uFEFF/, '').trim());
+                if(d && d.success) ok++;
+                else errors.push(files[i].name + ': ' + ((d && d.message) || 'unknown'));
+            } catch(e) { errors.push(files[i].name + ': parse error'); }
+            i++; next();
+        };
+        xhr.onerror = function() { errors.push(files[i].name + ': network'); i++; next(); };
+        xhr.send(fd);
+    }
+    next();
+}
 
 function switchMainTab(tab) {
     document.getElementById('tab-btn-stream').classList.toggle('active', tab === 'stream');
@@ -797,57 +932,7 @@ function deletePhoto(name) {
 }
 
 // MUSIC TAB
-function uploadMusic(){
-    var input=document.getElementById('musicFile');
-    var msg=document.getElementById('musicMsg');
-    var pass=sessionStorage.getItem('hw_media_pass');
-    if(!pass){msg.style.color='#c0392b';msg.textContent='Not logged in.';return;}
-    if(!input.files||input.files.length===0){msg.style.color='#c0392b';msg.textContent='Select an audio file.';return;}
-    var files=Array.prototype.slice.call(input.files);
-    var i=0,ok=0,errors=[];
-    function next(){
-        if(i>=files.length){msg.style.color=(errors.length===0)?'#3d9970':'#c0392b';var s='Uploaded: '+ok+' / '+files.length+'.';if(errors.length)s+=' Errors: '+errors.join(' | ');msg.textContent=s;input.value='';loadMusicList();return;}
-        msg.style.color='#6b7d73';msg.textContent='Uploading '+(i+1)+' of '+files.length+'...';
-        var fd=new FormData();fd.append('password',pass);fd.append('action','upload');fd.append('audio',files[i]);
-        fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){if(d&&d.success)ok++;else errors.push(files[i].name+': '+((d&&d.message)||'unknown'));i++;next();}).catch(function(){errors.push(files[i].name+': network');i++;next();});
-    }
-    next();
-}
-function loadMusicList(){
-    var pass=sessionStorage.getItem('hw_media_pass');if(!pass)return;
-    var list=document.getElementById('musicTrackList');var empty=document.getElementById('musicEmpty');if(!list)return;
-    var fd=new FormData();fd.append('password',pass);fd.append('action','list');
-    fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){
-        if(!d.success){list.innerHTML='';if(empty)empty.style.display='block';return;}
-        var files=d.files||[];var meta=d.meta||{current:'',playlist:[]};
-        list.innerHTML='';
-        if(files.length===0){if(empty)empty.style.display='block';return;}
-        if(empty)empty.style.display='none';
-        var showAll = (window._musicShowAll === true);
-        var visible = showAll ? files : files.slice(0, 3);
-        visible.forEach(function(f){
-            var row=document.createElement('div');
-            row.style.cssText='display:flex;align-items:center;gap:0.5rem;padding:0.6rem;border:1px solid #e2ede4;border-radius:8px;margin-bottom:0.5rem;background:#fff;flex-wrap:wrap;';
-            var isCur=(meta.current===f.name);
-            var nameEl=document.createElement('div');
-            nameEl.style.cssText='flex:1;min-width:180px;font-weight:600;color:#1e2f2e;';
-            nameEl.textContent=f.name;
-            var sizeEl=document.createElement('span');sizeEl.style.cssText='font-size:0.8rem;color:#6b7d73;';sizeEl.textContent=f.sizeHuman||(Math.round(f.size/1024)+' KB');
-            var prev=document.createElement('button');prev.textContent='Preview';prev.className='act save';prev.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;';prev.onclick=function(){previewMusic(f.name);};
-            var setc=document.createElement('button');setc.textContent=isCur?'Current':'Set as Current';setc.className='act save';setc.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;';setc.disabled=isCur;setc.onclick=function(){setMusicCurrent(f.name);};
-            var del=document.createElement('button');del.textContent='Delete';del.style.cssText='padding:0.3rem 0.6rem;font-size:0.8rem;background:#c0392b;color:#fff;border:none;border-radius:6px;cursor:pointer;';del.onclick=function(){deleteMusic(f.name);};
-            row.appendChild(nameEl);row.appendChild(sizeEl);row.appendChild(prev);row.appendChild(setc);row.appendChild(del);list.appendChild(row);
-        });
-        if (files.length > 5) {
-            var toggle = document.createElement('button');
-            toggle.style.cssText = 'margin-top:0.75rem;padding:0.5rem 1rem;background:#2b3a4a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;';
-            toggle.textContent = showAll ? 'Show only latest 3' : ('Show all ' + files.length + ' tracks');
-            toggle.onclick = function(){ window._musicShowAll = !showAll; loadMusicList(); };
-            list.appendChild(toggle);
-        }
-        if(window.fillMusicCurrentDropdown)window.fillMusicCurrentDropdown(files,meta.current);
-    }).catch(function(e){console.log('Music list failed:',e);});
-}
+
 function fillMusicCurrentDropdown(files,current){
     var sel=document.getElementById('worshipCurrent');if(!sel)return;
     if(!files){var pass=sessionStorage.getItem('hw_media_pass');if(!pass)return;var fd=new FormData();fd.append('password',pass);fd.append('action','list');fetch('upload-music.php',{method:'POST',body:fd}).then(jsonSafe).then(function(d){if(d.success)fillMusicCurrentDropdown(d.files||[],(d.meta&&d.meta.current)||'');}).catch(function(){});return;}
@@ -961,6 +1046,79 @@ function saveWorshipSettings() {
 
 // Load settings when panel shows
 
+// ===== SESSION TIMEOUT & KEEP ALIVE =====
+var SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+var sessionTimerId = null;
+var keepAlive = false;
+
+function toggleKeepAlive(isChecked) {
+    keepAlive = isChecked;
+    localStorage.setItem('hw_keep_alive', isChecked ? '1' : '0');
+    if (keepAlive) {
+        if (sessionTimerId) clearInterval(sessionTimerId);
+    } else {
+        sessionReset();
+        startSessionTimer();
+    }
+}
+
+function sessionReset() {
+    if (keepAlive) return;
+    sessionStorage.setItem('hw_last_activity', Date.now().toString());
+}
+
+function sessionCheck() {
+    if (!mediaPassword || keepAlive) return;
+    var last = parseInt(sessionStorage.getItem('hw_last_activity') || '0', 10);
+    if (!last) { sessionReset(); return; }
+    if ((Date.now() - last) >= SESSION_TIMEOUT_MS) {
+        doLogout();
+        alert('You have been automatically logged out due to inactivity.');
+    }
+}
+
+function startSessionTimer() {
+    if (sessionTimerId) clearInterval(sessionTimerId);
+    sessionTimerId = setInterval(sessionCheck, 10000);
+    ['click','keydown','mousemove','scroll','touchstart'].forEach(function(evt){
+        document.addEventListener(evt, sessionReset, { passive: true });
+    });
+}
+
+// Hook into Login / Logout
+function initSessionUI() {
+    var isKeptAlive = localStorage.getItem('hw_keep_alive') === '1';
+    var cb = document.getElementById('keepAliveToggle');
+    var toggle = document.getElementById('keepAliveWrap');
+    if (cb) cb.checked = isKeptAlive;
+    if (toggle) toggle.style.display = 'flex';
+    keepAlive = isKeptAlive;
+    sessionReset();
+    startSessionTimer();
+}
+
+var originalDoLogin = doLogin;
+doLogin = function() {
+    originalDoLogin();
+    setTimeout(initSessionUI, 500);
+};
+
+// Also run this when the panel loads from a saved session
+var originalShowPanel = showPanel;
+showPanel = function() {
+    originalShowPanel();
+    setTimeout(initSessionUI, 500);
+};
+
+var originalDoLogout = doLogout;
+doLogout = function() {
+    originalDoLogout();
+    if (sessionTimerId) clearInterval(sessionTimerId);
+    var toggle = document.getElementById('keepAliveWrap');
+    if (toggle) toggle.style.display = 'none';
+};
+// ===== END SESSION TIMEOUT =====
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(initSessionUI, 600); });
 </script>
 </body>
 </html>

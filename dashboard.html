@@ -356,7 +356,13 @@
 <div id="dashScreen" style="display:none;">
     <div class="header">
         <h1><img src="images/angel-icon.png" alt=""> Heavenly Wonders Admin</h1>
-        <button class="logout-btn" onclick="doLogout()">Logout</button>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <label id="keepAliveWrap" style="display:none; align-items:center; gap:5px; color:#fff; font-size:0.85rem; cursor:pointer;">
+                <input type="checkbox" id="keepAliveToggle" onchange="toggleKeepAlive(this.checked)" style="width:16px; height:16px; cursor:pointer;">
+                Keep me logged in
+            </label>
+            <button class="logout-btn" onclick="doLogout()">Logout</button>
+        </div>
     </div>
     <div class="tabs">
         <button class="tab-btn active" onclick="showTab('notices',this)">&#128226; Notices</button>
@@ -785,7 +791,72 @@ function manageSubscriber(index, action) {
 window.addEventListener('DOMContentLoaded',function(){
     var saved=sessionStorage.getItem('hw_admin_pass');
     if(saved){sessionPassword=saved;showDashboard();}
+    setTimeout(initSessionUI, 600);
 });
+// ===== SESSION TIMEOUT & KEEP ALIVE =====
+var SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+var sessionTimerId = null;
+var keepAlive = false;
+
+function toggleKeepAlive(isChecked) {
+    keepAlive = isChecked;
+    localStorage.setItem('hw_admin_keep_alive', isChecked ? '1' : '0');
+    if (keepAlive) {
+        if (sessionTimerId) clearInterval(sessionTimerId);
+    } else {
+        sessionReset();
+        startSessionTimer();
+    }
+}
+
+function sessionReset() {
+    if (keepAlive) return;
+    sessionStorage.setItem('hw_admin_last_activity', Date.now().toString());
+}
+
+function sessionCheck() {
+    if (!sessionPassword || keepAlive) return;
+    var last = parseInt(sessionStorage.getItem('hw_admin_last_activity') || '0', 10);
+    if (!last) { sessionReset(); return; }
+    if ((Date.now() - last) >= SESSION_TIMEOUT_MS) {
+        doLogout();
+        alert('You have been automatically logged out due to inactivity.');
+    }
+}
+
+function startSessionTimer() {
+    if (sessionTimerId) clearInterval(sessionTimerId);
+    sessionTimerId = setInterval(sessionCheck, 10000);
+    ['click','keydown','mousemove','scroll','touchstart'].forEach(function(evt){
+        document.addEventListener(evt, sessionReset, { passive: true });
+    });
+}
+
+function initSessionUI() {
+    var isKeptAlive = localStorage.getItem('hw_admin_keep_alive') === '1';
+    var cb = document.getElementById('keepAliveToggle');
+    var toggle = document.getElementById('keepAliveWrap');
+    if (cb) cb.checked = isKeptAlive;
+    if (toggle) toggle.style.display = 'flex';
+    keepAlive = isKeptAlive;
+    sessionReset();
+    startSessionTimer();
+}
+
+var originalShowDashboard = showDashboard;
+showDashboard = function() {
+    originalShowDashboard();
+    setTimeout(initSessionUI, 500);
+};
+
+var originalDoLogout = doLogout;
+doLogout = function() {
+    originalDoLogout();
+    if (sessionTimerId) clearInterval(sessionTimerId);
+    var toggle = document.getElementById('keepAliveWrap');
+    if (toggle) toggle.style.display = 'none';
+};
+// ===== END SESSION TIMEOUT =====
 </script>
 </body>
 </html>
