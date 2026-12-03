@@ -35,6 +35,29 @@ if ($action === 'add') {
     file_put_contents($file, json_encode($notices, JSON_PRETTY_PRINT), LOCK_EX);
     echo "Success! Notice added.";
 
+} elseif ($action === 'update') {
+    $index = isset($_POST['index']) ? (int)$_POST['index'] : -1;
+    $category = isset($_POST['category']) ? trim($_POST['category']) : '';
+    $title = isset($_POST['title']) ? trim($_POST['title']) : '';
+    $text = isset($_POST['text']) ? trim($_POST['text']) : '';
+
+    if (empty($title) || empty($text)) {
+        echo "Please fill in title and text.";
+        exit;
+    }
+    if ($index < 0 || !isset($notices[$index])) {
+        echo "Notice not found.";
+        exit;
+    }
+
+    $notices[$index] = [
+        'category' => $category,
+        'title' => $title,
+        'text' => $text
+    ];
+    file_put_contents($file, json_encode($notices, JSON_PRETTY_PRINT), LOCK_EX);
+    echo "Success! Notice updated.";
+
 } elseif ($action === 'delete') {
     $index = isset($_POST['index']) ? (int)$_POST['index'] : -1;
     if ($index >= 0 && isset($notices[$index])) {
