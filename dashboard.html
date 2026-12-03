@@ -409,6 +409,14 @@
             <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2ede4; padding-bottom:0.75rem;">
                 <button class="tab-btn active" id="notice-add-btn" onclick="showNoticeSub('add')" style="font-size:0.9rem;">➕ Add Notice</button>
                 <button class="tab-btn" id="notice-manage-btn" onclick="showNoticeSub('manage')" style="font-size:0.9rem;">📋 Manage Notices</button>
+                <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+                    <label style="margin:0; font-size:0.85rem;">Speed (s):</label>
+                    <input type="number" id="noticeSpeed" value="5" min="2" max="60" style="width:60px; padding:0.4rem; border-radius:6px; border:1px solid #ccc;">
+                    <label style="margin:0; font-size:0.85rem; display:flex; align-items:center; gap:5px;">
+                        <input type="checkbox" id="noticeAutoRotate" checked> Auto-rotate
+                    </label>
+                    <button class="primary" onclick="saveNoticeSettings()" style="margin:0; padding:0.4rem 0.8rem; font-size:0.8rem;">Save</button>
+                </div>
             </div>
 
             <!-- ADD NOTICE FORM -->
@@ -433,7 +441,7 @@
                             <div style="width:60px; height:3px; background:#c9a227; margin:0 0 1.5rem 0; border-radius:2px;"></div>
                             <div id="noticePreviewInner" style="flex:1; overflow-y:auto; min-height:200px; max-height:420px; padding-right:0.5rem;">
                                 <strong style="color:#2c6e49;">Sunday Service</strong><br>
-                                <span style="font-size:0.9rem; color:#1e2f2e;">Join us every Sunday at 10:00 AM for worship and the Word.</span>
+                                <span style="font-size:0.9rem; color:#1e2f2e; white-space:pre-line;">Join us every Sunday at 10:00 AM for worship and the Word.</span>
                             </div>
                         </div>
                     </div>
@@ -660,14 +668,14 @@ function updateNoticePreview() {
     if (title || text) {
         var html = '';
         if (title) html += '<strong style="color:#2c6e49;">' + esc(title) + '</strong><br>';
-        if (text) html += '<span style="font-size:0.9rem; color:#1e2f2e;">' + esc(text) + '</span>';
+        if (text) html += '<span style="font-size:0.9rem; color:#1e2f2e; white-space:pre-line;">' + esc(text) + '</span>';
         inner.innerHTML = html;
     } else if (lastNoticeCache) {
         inner.innerHTML = '<strong style="color:#2c6e49;">' + esc(lastNoticeCache.title || '') + '</strong><br>' +
             '<span style="font-size:0.9rem; color:#1e2f2e;">' + esc(lastNoticeCache.text || '') + '</span>';
     } else {
         inner.innerHTML = '<strong style="color:#2c6e49;">Sunday Service</strong><br>' +
-            '<span style="font-size:0.9rem; color:#1e2f2e;">Join us every Sunday at 10:00 AM for worship and the Word.</span>';
+            '<span style="font-size:0.9rem; color:#1e2f2e; white-space:pre-line;">Join us every Sunday at 10:00 AM for worship and the Word.</span>';
     }
 }
 
@@ -1018,6 +1026,47 @@ document.addEventListener('DOMContentLoaded', function(){
     if (row) row.addEventListener('scroll', updateTabArrows);
     setTimeout(updateTabArrows, 300);
 });
+function saveNoticeSettings() {
+    var speed = parseInt(document.getElementById('noticeSpeed').value, 10) || 5;
+    var autoRotate = document.getElementById('noticeAutoRotate').checked;
+    var b = new URLSearchParams();
+    b.append('password', sessionPassword);
+    b.append('action', 'save');
+    b.append('speed', speed);
+    b.append('autoRotate', autoRotate ? '1' : '0');
+    fetch('save-notice-settings.php', {method:'POST', body:b})
+        .then(function(r){return r.text();})
+        .then(function(t){
+            try {
+                var d = JSON.parse(t.replace(/^\uFEFF/, ''));
+                if (d.success) alert('Notice settings saved.');
+                else alert(d.message || 'Error');
+            } catch(e) { alert('Error: ' + t.substring(0, 100)); }
+        })
+        .catch(function(){ alert('Network error.'); });
+}
+
+function loadNoticeSettings() {
+    var b = new URLSearchParams();
+    b.append('password', sessionPassword);
+    b.append('action', 'get');
+    fetch('save-notice-settings.php', {method:'POST', body:b})
+        .then(function(r){return r.text();})
+        .then(function(t){
+            try {
+                var d = JSON.parse(t.replace(/^\uFEFF/, ''));
+                if (d.speed !== undefined) document.getElementById('noticeSpeed').value = d.speed;
+                if (d.autoRotate !== undefined) document.getElementById('noticeAutoRotate').checked = d.autoRotate;
+            } catch(e) {}
+        }).catch(function(){});
+}
+
+// Load settings when the Notices tab is shown
+var originalShowNoticeSub = showNoticeSub;
+showNoticeSub = function(sub) {
+    originalShowNoticeSub(sub);
+    if (sub === 'manage') loadNoticeSettings();
+};
 </script>
 </body>
 </html>
