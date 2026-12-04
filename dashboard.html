@@ -62,9 +62,6 @@
             padding: 1.1rem 1.75rem;
             border-radius: 0 0 24px 24px;
             box-shadow: 0 10px 30px rgba(44,110,73,0.25);
-            position: sticky;
-            top: 0;
-            z-index: 300;
         }
         .header h1 {
             font-size: 1.15rem;
@@ -106,9 +103,6 @@
             padding: 1rem 1.5rem 0 1.5rem;
             background: var(--bg);
             border-bottom: 2px solid var(--border);
-            position: sticky;
-            top: 72px;
-            z-index: 250;
         }
         .tabs .tab-btn { flex: 1 1 0; min-width: 0; text-align: center; }
         .tab-btn {
@@ -342,7 +336,123 @@
         .tabs::-webkit-scrollbar-track { background: #e2ede4; border-radius: 3px; }
         .tabs::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 3px; }
         .tabs { scrollbar-width: thin; scrollbar-color: #c9a227 #e2ede4; }
-    </style>
+
+
+
+        /* MOBILE-ONLY: balanced notice sub-tabs + header */
+        @media (max-width: 600px) {
+            .header { flex-wrap: wrap; }
+            #headerActions { width: 100%; justify-content: space-between; margin-top: 0.75rem; }
+            #keepAliveWrap { order: 1; }
+            #logoutHeaderBtn { order: 2; margin-left: auto; }
+            /* Sub-tabs + settings: all in one flexible row, wrapped sensibly */
+            #noticeSubTabsRow {
+                flex-wrap: wrap !important;
+                gap: 0.5rem !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+            #noticeSubTabsRow > #notice-add-btn,
+            #noticeSubTabsRow > #notice-manage-btn {
+                flex: 1 1 calc(50% - 0.25rem) !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+            }
+            /* Settings group: full row, spread evenly, no margin-left auto */
+
+            /* Save stays at the end */
+            #noticeSettingsGroup label[for],
+            #noticeSettingsGroup > label:first-child {
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+            }
+            #noticeSettingsGroup input[type="number"] {
+                width: 55px !important;
+                flex: 0 0 55px !important;
+            }
+            #noticeSettingsGroup label {
+                display: flex !important;
+                align-items: center !important;
+                gap: 4px !important;
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+                margin: 0 !important;
+            }
+            #noticeSettingsGroup button {
+                padding: 0.4rem 0.7rem !important;
+                font-size: 0.8rem !important;
+                flex: 0 0 auto !important;
+            }
+        }
+        /* Unified sticky wrapper: header + tabs freeze together */
+        .sticky-top {
+            position: sticky;
+            top: 0;
+            z-index: 300;
+            background: var(--bg);
+        }
+            #noticeSettingsGroup {
+                flex-basis: 100% !important;
+                margin-left: 0 !important;
+                margin-top: 0.5rem !important;
+                justify-content: space-between !important;
+                align-items: stretch !important;
+                flex-wrap: nowrap !important;
+                gap: 6px !important;
+            }
+            /* --- Speed group: label + input as one joined box --- */
+            #noticeSettingsGroup > label:first-child {
+                flex: 1 1 0 !important;
+                background: #e6f0fb !important;
+                border: 1px solid #b8d4f0 !important;
+                border-right: none !important;
+                border-radius: 8px 0 0 8px !important;
+                padding: 0.5rem 0.5rem 0.5rem 0.7rem !important;
+                margin: 0 !important;
+                font-size: 0.8rem !important;
+                display: flex !important;
+                align-items: center !important;
+                white-space: nowrap !important;
+            }
+            #noticeSettingsGroup > input[type="number"] {
+                flex: 0 0 52px !important;
+                background: #e6f0fb !important;
+                border: 1px solid #b8d4f0 !important;
+                border-left: none !important;
+                border-radius: 0 8px 8px 0 !important;
+                padding: 0.5rem 0.3rem !important;
+                margin: 0 !important;
+                font-size: 0.85rem !important;
+                text-align: center !important;
+            }
+            /* --- Auto-rotate group: full box --- */
+            #noticeSettingsGroup > label:nth-of-type(2) {
+                flex: 1 1 0 !important;
+                background: #fdf6e3 !important;
+                border: 1px solid #e6d9a8 !important;
+                border-radius: 8px !important;
+                padding: 0.5rem 0.6rem !important;
+                margin: 0 !important;
+                font-size: 0.8rem !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                white-space: nowrap !important;
+            }
+            /* --- Save group: full box --- */
+            #noticeSettingsGroup > button {
+                flex: 1 1 0 !important;
+                background: #e8f5ee !important;
+                color: #2c6e49 !important;
+                border: 1px solid #b8ddc4 !important;
+                border-radius: 8px !important;
+                padding: 0.5rem 0.6rem !important;
+                margin: 0 !important;
+                font-size: 0.8rem !important;
+                font-weight: 700 !important;
+                white-space: nowrap !important;
+            }    </style>
 </head>
 <body>
 
@@ -383,14 +493,14 @@
 </div>
 
 <div id="dashScreen" style="display:none;">
-    <div class="header">
+    <div class="sticky-top"><div class="header">
         <h1><img src="images/angel-icon.png" alt=""> Heavenly Wonders Admin</h1>
-        <div style="display:flex; align-items:center; gap:15px;">
+        <div id="headerActions" style="display:flex; align-items:center; gap:15px;">
             <label id="keepAliveWrap" style="display:none; align-items:center; gap:5px; color:#fff; font-size:0.85rem; cursor:pointer;">
                 <input type="checkbox" id="keepAliveToggle" onchange="toggleKeepAlive(this.checked)" style="width:16px; height:16px; cursor:pointer;">
                 Keep me logged in
             </label>
-            <button class="logout-btn" onclick="doLogout()">Logout</button>
+            <button id="logoutHeaderBtn" class="logout-btn" onclick="doLogout()">Logout</button>
         </div>
     </div>
     <div class="tabs-wrap"><button type="button" class="tabs-arrow tabs-arrow-left" onclick="scrollTabs(-1)" aria-label="Scroll tabs left" style="display:none;">&lsaquo;</button><div class="tabs" id="tabsRow">
@@ -400,16 +510,16 @@
         <button class="tab-btn" onclick="showTab('prayers',this)">&#128591; Prayers</button>
         <button class="tab-btn" onclick="showTab('subscribers',this)">&#128231; Subscribers</button>
         <button class="tab-btn" onclick="showTab('media',this)">&#127909; Media Access</button>
-    </div><button type="button" class="tabs-arrow tabs-arrow-right" onclick="scrollTabs(1)" aria-label="Scroll tabs right" style="display:none;">&rsaquo;</button></div>
+    </div><button type="button" class="tabs-arrow tabs-arrow-right" onclick="scrollTabs(1)" aria-label="Scroll tabs right" style="display:none;">&rsaquo;</button></div></div>
     <div class="tab-content">
         <div id="tab-notices" class="tab-panel active">
             <h2 class="panel-title">Notice Board</h2>
 
             <!-- SUB-TABS -->
-            <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2ede4; padding-bottom:0.75rem;">
+            <div id="noticeSubTabsRow" style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2ede4; padding-bottom:0.75rem;">
                 <button class="tab-btn active" id="notice-add-btn" onclick="showNoticeSub('add')" style="font-size:0.9rem;">➕ Add Notice</button>
                 <button class="tab-btn" id="notice-manage-btn" onclick="showNoticeSub('manage')" style="font-size:0.9rem;">📋 Manage Notices</button>
-                <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+                <div id="noticeSettingsGroup" style="margin-left:auto; display:flex; align-items:center; gap:10px;">
                     <label style="margin:0; font-size:0.85rem;">Speed (s):</label>
                     <input type="number" id="noticeSpeed" value="5" min="2" max="60" style="width:60px; padding:0.4rem; border-radius:6px; border:1px solid #ccc;">
                     <label style="margin:0; font-size:0.85rem; display:flex; align-items:center; gap:5px;">
