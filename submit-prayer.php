@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // Prayer Request Handler — Version 2
 $name = isset($_POST['name']) ? trim($_POST['name']) : '';
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
@@ -53,7 +53,7 @@ if ($saved === false) {
 }
 
 // Try to email (but do not fail the whole request if email fails)
-$to = 'biblestudyprograme@gmail.com';
+$to = 'heavenlywondersministry@gmail.com';
 $subject = 'New Prayer Request — Heavenly Wonders Ministry';
 $body = "New prayer request:\n\n";
 $body .= "Date: " . date('Y-m-d H:i:s') . "\n";
@@ -61,7 +61,7 @@ $body .= "Name: " . ($name ?: 'Anonymous') . "\n";
 $body .= "Email: " . ($email ?: 'Not provided') . "\n\n";
 $body .= $request . "\n";
 $headers = "From: Heavenly Wonders Ministry <noreply@heavenlywonders.co.ke>\r\n";
-$headers .= "Reply-To: " . ($email ?: 'biblestudyprograme@gmail.com') . "\r\n";
+$headers .= "Reply-To: " . ($email ?: 'heavenlywondersministry@gmail.com') . "\r\n";
 
 $emailSent = @mail($to, $subject, $body, $headers);
 if (!$emailSent) {
