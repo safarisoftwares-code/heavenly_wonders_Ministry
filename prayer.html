@@ -40,10 +40,6 @@
         <p class="intro">Our team prays over every request we receive. Please share what is on your heart. You may submit anonymously if you wish.</p>
 
         <form id="prayerForm">
-            <input type="hidden" name="access_key" value="f440ec25-7b98-437b-8151-c3671c2336b5">
-            <input type="hidden" name="subject" value="New Prayer Request — Heavenly Wonders Ministry">
-            <input type="hidden" name="from_name" value="Heavenly Wonders Prayer Form">
-
             <label for="name">Your Name <span style="color:#c0392b; font-weight:700;">*</span></label>
             <input type="text" id="name" name="name" required placeholder="Your name">
 
@@ -134,39 +130,70 @@
 
             const formData = new FormData(this);
 
-            // Step 1: Send via Web3Forms (email delivery)
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-                if (data.success) {
-                    // Step 2: Also save a backup to prayers.json (silently, no error if fails)
-                    fetch('submit-prayer.php', { method: 'POST', body: formData })
-                        .catch(function() { /* silent */ });
-
-                    msg.style.display = 'block';
-                    msg.className = 'success';
-                    msg.textContent = '🙏 Thank you. Your prayer request has been received and our team will pray over it.';
-                    document.getElementById('prayerForm').reset();
-                } else {
+            // Save backup to server
+            fetch('submit-prayer.php', { method: 'POST', body: formData }).catch(function() {});
+            
+            // Submit via FormBridge with Proof-of-Work
+            // Send raw form data to FormBridge (like Web3Forms did)
+            const dataObj = Object.fromEntries(formData);
+            const apiKey = "pk_live_mhyp2rnv94adbktrndsdbznq4q4ly5qb";
+            const baseUrl = "https://formbridge.safarisoftwares.workers.dev";
+            
+            (async function() {
+                try {
+                    // 1. Get PoW Challenge
+                    const chRes = await fetch(baseUrl + "/challenge?endpoint=contact");
+                    const { challenge, signature, difficulty } = await chRes.json();
+                    
+                    // 2. Solve PoW
+                    async function sha256hex(str) {
+                        const buf = new TextEncoder().encode(str);
+                        const hash = await crypto.subtle.digest("SHA-256", buf);
+                        return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+                    }
+                    let nonce = 0;
+                    while (true) {
+                        const h = await sha256hex(challenge + "." + nonce);
+                        if (h.startsWith("0".repeat(difficulty))) break;
+                        nonce++;
+                    }
+                    
+                    // 3. Submit
+                    const res = await fetch(baseUrl + "/submit/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "X-FormBridge-Key": apiKey },
+                        body: JSON.stringify({ challenge: challenge, signature: signature, nonce: nonce, ...dataObj })
+                    });
+                    const data = await res.json();
+                    
+                    if (data.ok) {
+                        msg.style.display = 'block';
+                        msg.className = 'success';
+                        msg.textContent = '🙏 Thank you. Your prayer request has been received and our team will pray over it.';
+                        document.getElementById('prayerForm').reset();
+                    } else {
+                        msg.style.display = 'block';
+                        msg.className = 'error';
+                        msg.textContent = '❌ ' + (data.error || 'Submission failed. Please try again.');
+                    }
+                } catch(e) {
                     msg.style.display = 'block';
                     msg.className = 'error';
-                    msg.textContent = '❌ ' + (data.message || 'Submission failed. Please try again.');
+                    msg.textContent = '❌ Network error. Please try again.';
                 }
                 btn.disabled = false;
                 btn.textContent = 'Submit Prayer Request';
-            })
-            .catch(function() {
-                msg.style.display = 'block';
-                msg.className = 'error';
-                msg.textContent = '❌ Network error. Please try again.';
-                btn.disabled = false;
-                btn.textContent = 'Submit Prayer Request';
-            });
+            })();
         });
     </script>
+<script src="https://formbridge.safarisoftwares.workers.dev/formbridge.js"></script>
+<script>
+  const fb = new FormBridge({
+    endpoint: "contact",
+    baseUrl: "https://formbridge.safarisoftwares.workers.dev",
+    apiKey: "pk_live_mhyp2rnv94adbktrndsdbznq4q4ly5qb"
+  });
+</script>
 </body>
 </html>
 
