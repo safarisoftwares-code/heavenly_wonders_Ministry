@@ -452,7 +452,56 @@
                 font-size: 0.8rem !important;
                 font-weight: 700 !important;
                 white-space: nowrap !important;
-            }    </style>
+            }        /* DESKTOP-ONLY: one balanced line, no wrapping */
+        @media (min-width: 601px) {
+            #noticeSubTabsRow {
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 0.5rem !important;
+            }
+            #noticeSubTabsRow > #notice-add-btn,
+            #noticeSubTabsRow > #notice-manage-btn {
+                flex: 1 1 0 !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            #noticeSettingsGroup {
+                flex: 2 1 0 !important;
+                margin-left: 0 !important;
+                justify-content: space-between !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 0.4rem !important;
+                min-width: 0 !important;
+            }
+            #noticeSettingsGroup > label:first-child {
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+                margin: 0 !important;
+            }
+            #noticeSettingsGroup > input[type="number"] {
+                width: 52px !important;
+                flex: 0 0 52px !important;
+            }
+            #noticeSettingsGroup > label:nth-of-type(2) {
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+                margin: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 4px !important;
+            }
+            #noticeSettingsGroup > button {
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+                padding: 0.4rem 0.7rem !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -466,7 +515,7 @@
 
         <!-- 2. Raised Icon Area -->
         <div style="width: 100px; height: 100px; background: #eef2f5; border-radius: 50%; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: center; box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff;">
-            <img src="images/angel-icon.png" alt="Heavenly Wonders" style="width: 60px; height: 60px; border-radius: 50%;">
+            <img src="images/heavenly-wonders-logo.png" alt="Heavenly Wonders" style="width: 60px; height: 60px; border-radius: 50%;">
         </div>
 
         <h2 style="color: #2b3a4a; font-size: 1.6rem; margin-bottom: 0.5rem; font-weight: 800; letter-spacing: 0.5px;">Welcome</h2>
@@ -486,6 +535,9 @@
             <button onclick="doLogin()" class="neu-btn" style="width: 100%; padding: 1.2rem; margin-top: 1rem; background: #eef2f5; color: #2c6e49; border: none; border-radius: 20px; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 8px 8px 16px #b8c2cc, -8px -8px 16px #ffffff;">
                 Login
             </button>
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="#" onclick="document.getElementById('resetModal').style.display='flex'; return false;" style="color: #7a8b9a; font-size: 0.9rem; text-decoration: underline;">Forgot Password?</a>
+            </div>
         </div>
 
         <div id="loginMsg" style="margin-top: 1rem; font-size: 0.9rem; min-height: 1.2em; font-weight: 700;"></div>
@@ -494,7 +546,7 @@
 
 <div id="dashScreen" style="display:none;">
     <div class="sticky-top"><div class="header">
-        <h1><img src="images/angel-icon.png" alt=""> Heavenly Wonders Admin</h1>
+        <h1><img src="images/heavenly-wonders-logo.png" alt=""> Heavenly Wonders Admin</h1>
         <div id="headerActions" style="display:flex; align-items:center; gap:15px;">
             <label id="keepAliveWrap" style="display:none; align-items:center; gap:5px; color:#fff; font-size:0.85rem; cursor:pointer;">
                 <input type="checkbox" id="keepAliveToggle" onchange="toggleKeepAlive(this.checked)" style="width:16px; height:16px; cursor:pointer;">
@@ -1177,6 +1229,130 @@ showNoticeSub = function(sub) {
     originalShowNoticeSub(sub);
     if (sub === 'manage') loadNoticeSettings();
 };
+</script>
+<div id="resetModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; justify-content:center; align-items:center; backdrop-filter:blur(5px);">
+    <div style="background:#fff; padding:2rem; border-radius:16px; max-width:400px; width:100%; text-align:center; position:relative;">
+        <button onclick="document.getElementById('resetModal').style.display='none'" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        <h2 style="color:#2c6e49; margin-bottom:1rem;">Reset Password</h2>
+        
+        <div id="resetStep1">
+            <p style="font-size:0.9rem; color:#666; margin-bottom:1rem;">Enter the admin email to receive a 6-digit reset code.</p>
+            <input type="email" id="resetEmail" value="heavenlywondersministry@gmail.com" placeholder="heavenlywondersministry@gmail.com" style="width:100%; padding:0.8rem; border:1px solid #ccc; border-radius:8px; margin-bottom:1rem;">
+            <button onclick="requestReset()" class="primary" style="width:100%;">Send Code</button>
+        </div>
+        
+        <div id="resetStep2" style="display:none;">
+            <p style="font-size:0.9rem; color:#666; margin-bottom:1rem;">Enter the 6-digit code and your new password.</p>
+            <input type="text" id="resetCode" placeholder="6-digit code" maxlength="6" style="width:100%; padding:0.8rem; border:1px solid #ccc; border-radius:8px; margin-bottom:0.5rem; text-align:center; font-size:1.2rem; letter-spacing:5px;">
+            <input type="password" id="resetNewPass" placeholder="New password (min 8 chars)" style="width:100%; padding:0.8rem; border:1px solid #ccc; border-radius:8px; margin-bottom:1rem;">
+            <button onclick="submitNewPassword()" class="primary" style="width:100%;">Update Password</button>
+        </div>
+        
+        <div id="resetMsg" style="margin-top:1rem; font-size:0.9rem; font-weight:700;"></div>
+    </div>
+</div>
+
+<script>
+let currentResetToken = '';
+let currentResetEmail = '';
+
+function requestReset() {
+    const email = document.getElementById('resetEmail').value.trim();
+    currentResetEmail = email;
+    const msg = document.getElementById('resetMsg');
+    msg.textContent = 'Sending...';
+    
+    fetch('request-reset.php', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'email='+encodeURIComponent(email) })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success && data.code) {
+                // Use FormBridge to send the email instantly from the browser
+                const apiKey = "pk_live_mhyp2rnv94adbktrndsdbznq4q4ly5qb";
+                const baseUrl = "https://formbridge.safarisoftwares.workers.dev";
+
+                (async function() {
+                    try {
+                        const chRes = await fetch(baseUrl + "/challenge?endpoint=contact");
+                        const { challenge, signature, difficulty } = await chRes.json();
+                        
+                        async function sha256hex(str) {
+                            const buf = new TextEncoder().encode(str);
+                            const hash = await crypto.subtle.digest("SHA-256", buf);
+                            return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+                        }
+                        let nonce = 0;
+                        while (true) {
+                            const h = await sha256hex(challenge + "." + nonce);
+                            if (h.startsWith("0".repeat(difficulty))) break;
+                            nonce++;
+                        }
+
+                        await fetch(baseUrl + "/submit/contact", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "X-FormBridge-Key": apiKey },
+                            body: JSON.stringify({ 
+                                challenge, 
+                                signature, 
+                                nonce, 
+                                name: "Admin Reset Code: " + data.code,
+                                email: email,
+                                message: "Your password reset code is: " + data.code + "\n\nThis code expires in 15 minutes."
+                            })
+                        });
+                    } catch (e) {
+                        console.error("Email delivery failed", e);
+                    }
+                })();
+                
+                document.getElementById('resetStep1').style.display = 'none';
+                document.getElementById('resetStep2').style.display = 'block';
+                msg.style.color = '#3d9970';
+                msg.textContent = 'If the email is correct, a code was sent.';
+            } else {
+                msg.style.color = '#c0392b';
+                msg.textContent = 'Unauthorized email. Only the registered admin email can request a reset.';
+            }
+        });
+}
+
+function submitNewPassword() {
+    const email = currentResetEmail; // <-- Use saved email, not hidden input
+    const code = document.getElementById('resetCode').value.replace(/\s/g, ''); // <-- Remove all spaces
+    const newPass = document.getElementById('resetNewPass').value;
+    const msg = document.getElementById('resetMsg');
+    
+    if (!code || code.length !== 6) { msg.style.color = '#c0392b'; msg.textContent = 'Enter the 6-digit code.'; return; }
+    if (newPass.length < 8) { msg.style.color = '#c0392b'; msg.textContent = 'Password must be 8+ chars.'; return; }
+    
+    msg.textContent = 'Verifying...';
+    
+    // Step 1: Verify code
+    fetch('verify-reset.php', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'email='+encodeURIComponent(email)+'&code='+code })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                currentResetToken = data.reset_token;
+                // Step 2: Update password
+                return fetch('update-password.php', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'reset_token='+currentResetToken+'&new_password='+encodeURIComponent(newPass) });
+            } else {
+                msg.style.color = '#c0392b';
+                msg.textContent = data.message;
+                throw new Error('stop');
+            }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                msg.style.color = '#3d9970';
+                msg.textContent = '✅ Password updated! You can now log in.';
+                setTimeout(() => { document.getElementById('resetModal').style.display = 'none'; }, 2000);
+            } else {
+                msg.style.color = '#c0392b';
+                msg.textContent = data.message;
+            }
+        })
+        .catch(e => { if (e.message !== 'stop') { msg.style.color = '#c0392b'; msg.textContent = 'Network error.'; } });
+}
 </script>
 </body>
 </html>
