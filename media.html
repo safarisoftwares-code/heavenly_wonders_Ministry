@@ -86,7 +86,10 @@ button.save:hover { background: var(--action); }
 <body>
 
 <div class="header">
-    <h1>Media Panel <span class="badge">ICT / TV TEAM</span></h1>
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="images/heavenly-wonders-logo.png" alt="Heavenly Wonders" style="height: 36px; width: 36px; border-radius: 50%; box-shadow: 0 0 8px rgba(255,215,0,0.6);">
+        <h1>Media Panel <span class="badge">ICT / TV TEAM</span></h1>
+    </div>
     <div style="display:flex; align-items:center; gap:15px;">
         <label id="keepAliveWrap" style="display:flex; align-items:center; gap:5px; color:#fff; font-size:0.85rem; cursor:pointer;">
             <input type="checkbox" id="keepAliveToggle" onchange="toggleKeepAlive(this.checked)" style="width:16px; height:16px; cursor:pointer;">
@@ -101,7 +104,7 @@ button.save:hover { background: var(--action); }
     <div style="position: absolute; bottom: 12%; right: 10%; width: 90px; height: 90px; background: #eef2f5; border-radius: 50%; box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff;"></div>
     <div style="position: relative; background: #eef2f5; border-radius: 40px; padding: 3.5rem 2.5rem; width: 100%; max-width: 380px; text-align: center; box-shadow: 25px 25px 50px #b8c2cc, -25px -25px 50px #ffffff; z-index: 1;">
         <div style="width: 100px; height: 100px; background: #eef2f5; border-radius: 50%; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: center; box-shadow: 12px 12px 24px #b8c2cc, -12px -12px 24px #ffffff;">
-            <img src="images/angel-icon.png" alt="Heavenly Wonders" style="width: 60px; height: 60px; border-radius: 50%;">
+            <img src="images/heavenly-wonders-logo.png" alt="Heavenly Wonders" style="width: 60px; height: 60px; border-radius: 50%;">
         </div>
         <h2 style="color: #2b3a4a; font-size: 1.6rem; margin-bottom: 0.5rem; font-weight: 800; letter-spacing: 0.5px;">Media Team</h2>
         <p style="color: #7a8b9a; font-size: 0.9rem; margin-bottom: 2.5rem;">Login to control the stream</p>
