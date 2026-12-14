@@ -107,3 +107,7 @@ FormBridge is a self-hostable form backend for static sites. It uses Proof-of-Wo
 Heavenly Wonders Ministry is dedicated to teaching Scripture, equipping believers, and helping people walk in everyday victory through the Word of God.
 
 [Visit heavenlywonders.co.ke](https://heavenlywonders.co.ke)
+
+---
+
+**Published:** https://dev.to/safari_softwares/how-heavenly-wonders-ministry-reduced-email-delivery-from-60-seconds-to-2-seconds-with-formbridge-33ip
