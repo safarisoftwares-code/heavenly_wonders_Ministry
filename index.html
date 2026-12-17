@@ -413,7 +413,7 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
             <p>Teaching Scripture. Equipping Believers.<br>Walking in Victory.</p>
             <div class="btn-group">
                 <a href="#home-testimonies" class="btn btn-primary">Read Testimonies</a>
-                <a href="#library" class="btn btn-outline">Explore Scripture Library</a>
+                <a href="#library" class="btn btn-outline">Explore Publications Library</a>
                 <a href="#" onclick="scrollToWatch(event)" class="btn btn-outline">Watch</a>
                 <a href="#praise-worship-card" class="btn btn-outline">Listen</a>
                 <a href="#gallery-card" class="btn btn-outline mobile-only-btn">Images</a>
@@ -434,7 +434,7 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
                     <div style="background: #ffffff; padding: 1.5rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); width: 100%; margin-bottom: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
                         <div style="aspect-ratio: 1 / 1.3; width: 100%; overflow: hidden; border-radius: 8px;"><img src="images/bible_study_helper.png" alt="Bible Study Companion" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
                     </div>
-                    <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="btn btn-primary" target="_blank" style="padding: 1rem; display: flex; justify-content: center; width: 100%; font-size: 1.05rem;">Open the Study Helper</a>
+                    <a href="https://biblestudy.heavenlywonders.co.ke/index.html" class="btn btn-primary" target="_blank" style="padding: 1rem; display: flex; justify-content: center; width: 100%; font-size: 1.05rem;">Open the Study Helper</a>
                 </div>
                 <div style="display: flex; flex-direction: column; align-items: center; height: 100%;">
                     <div style="background: #ffffff; padding: 1.5rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); width: 100%; margin-bottom: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
@@ -472,23 +472,25 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
         </section>
 
         <section id="library" class="container" style="scroll-margin-top: 100px;">
-            <h2 style="color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Scripture Library</h2><div class="gold-rule"></div>
+            <h2 style="color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Publications Library</h2><div class="gold-rule"></div>
             <div style="max-width: 500px; margin: 0 auto 2rem auto;"><input type="text" id="librarySearch" placeholder="🔍 Search studies... (e.g., faith, prayer, leadership)" style="width: 100%; padding: 1rem 1.25rem; border: 2px solid #c9a227; border-radius: 10px; font-size: 1rem; font-family: inherit; background: #ffffff; color: #1e2f2e; box-sizing: border-box;" oninput="filterLibrary(this.value)"></div>
             <div class="library-grid" id="libraryGrid">
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/bible.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-bible-1.jpg" alt="Safari Reference Bible" class="active"><img src="images/lib-bible-2.jpg" alt="Safari Reference Bible" loading="lazy"></div><div class="lib-title">Safari Reference Bible</div><div class="lib-desc">Full WEB + KJV text.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-study-1.jpg" alt="Study Helper" class="active"><img src="images/lib-study-2.jpg" alt="Study Helper" loading="lazy"></div><div class="lib-title">Study Helper</div><div class="lib-desc">The main study application.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/women.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-women-1.jpg" alt="Women of Faith" class="active"></div><div class="lib-title">Women of Faith</div><div class="lib-desc">Study for women of God.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/leadership.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-leadership-1.jpg" alt="Leadership" class="active"></div><div class="lib-title">Leadership</div><div class="lib-desc">Biblical principles for leaders.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/men.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-men-1.jpg" alt="Men as Pillars" class="active"><img src="images/lib-men-2.jpg" alt="Men as Pillars" loading="lazy"><img src="images/lib-men-3.jpg" alt="Men as Pillars" loading="lazy"></div><div class="lib-title">Men as Pillars</div><div class="lib-desc">Strength and faith for men.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/apostles.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-apostles-1.jpg" alt="Apostleship" class="active"></div><div class="lib-title">Apostleship</div><div class="lib-desc">The foundation of the church.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/body.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-body-1.jpg" alt="Body of Christ" class="active"><img src="images/lib-body-2.jpg" alt="Body of Christ" loading="lazy"><img src="images/lib-body-3.jpg" alt="Body of Christ" loading="lazy"><img src="images/lib-body-4.jpg" alt="Body of Christ" loading="lazy"></div><div class="lib-title">Body of Christ</div><div class="lib-desc">Living in community.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/saints.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-saints-1.jpg" alt="Saints and Martyrs" class="active"></div><div class="lib-title">Saints & Martyrs</div><div class="lib-desc">Heroes of the faith.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/covenants.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-covenants-1.jpg" alt="Covenants" class="active"></div><div class="lib-title">Covenants</div><div class="lib-desc">God's promises to us.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spirit.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-spirit-1.jpg" alt="Holy Spirit" class="active"></div><div class="lib-title">Holy Spirit</div><div class="lib-desc">Walking in the Spirit.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/prayer.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-prayer-1.jpg" alt="Prayer Warriors" class="active"></div><div class="lib-title">Prayer Warriors</div><div class="lib-desc">The power of prayer.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/sacrifice.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-sacrifice-1.jpg" alt="Sacrifice" class="active"></div><div class="lib-title">Sacrifice</div><div class="lib-desc">Understanding the ultimate sacrifice.</div></a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spokenword.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/spoken_word.png" alt="The Spoken Word" class="active"></div><div class="lib-title">The Spoken Word</div><div class="lib-desc">The Word on Christ's lips and the Prophets'.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/bible.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-bible-1.jpg" alt="Safari Reference Bible" class="active"><img src="images/lib-bible-2.jpg" alt="Safari Reference Bible" loading="lazy"></div><div class="lib-title">Safari Reference Bible</div><div class="lib-desc">Full WEB + KJV text.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/index.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-study-1.jpg" alt="Study Helper" class="active"><img src="images/lib-study-2.jpg" alt="Study Helper" loading="lazy"></div><div class="lib-title">Study Helper</div><div class="lib-desc">The main study application.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/women.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-women-1.jpg" alt="Women of Faith" class="active"></div><div class="lib-title">Women of Faith</div><div class="lib-desc">Study for women of God.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/leadership.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-leadership-1.jpg" alt="Leadership" class="active"></div><div class="lib-title">Leadership</div><div class="lib-desc">Biblical principles for leaders.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/men.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-men-1.jpg" alt="Men as Pillars" class="active"><img src="images/lib-men-2.jpg" alt="Men as Pillars" loading="lazy"><img src="images/lib-men-3.jpg" alt="Men as Pillars" loading="lazy"></div><div class="lib-title">Men as Pillars</div><div class="lib-desc">Strength and faith for men.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/apostles.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-apostles-1.jpg" alt="Apostleship" class="active"></div><div class="lib-title">Apostleship</div><div class="lib-desc">The foundation of the church.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/body.html" class="lib-card" target="_blank"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-body-1.jpg" alt="Body of Christ" class="active"><img src="images/lib-body-2.jpg" alt="Body of Christ" loading="lazy"><img src="images/lib-body-3.jpg" alt="Body of Christ" loading="lazy"><img src="images/lib-body-4.jpg" alt="Body of Christ" loading="lazy"></div><div class="lib-title">Body of Christ</div><div class="lib-desc">Living in community.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/saints.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-saints-1.jpg" alt="Saints and Martyrs" class="active"></div><div class="lib-title">Saints & Martyrs</div><div class="lib-desc">Heroes of the faith.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/covenants.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-covenants-1.jpg" alt="Covenants" class="active"></div><div class="lib-title">Covenants</div><div class="lib-desc">God's promises to us.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/spirit.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-spirit-1.jpg" alt="Holy Spirit" class="active"></div><div class="lib-title">Holy Spirit</div><div class="lib-desc">Walking in the Spirit.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/prayer.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-prayer-1.jpg" alt="Prayer Warriors" class="active"></div><div class="lib-title">Prayer Warriors</div><div class="lib-desc">The power of prayer.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/sacrifice.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/lib-sacrifice-1.jpg" alt="Sacrifice" class="active"></div><div class="lib-title">Sacrifice</div><div class="lib-desc">Understanding the ultimate sacrifice.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/spokenword.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/spoken_word.png" alt="The Spoken Word" class="active"></div><div class="lib-title">The Spoken Word</div><div class="lib-desc">The Word on Christ's lips and the Prophets'.</div></a>
                 <a href="#book" class="lib-card" style="border: 2px solid var(--gold);"><div class="lib-image-wrap" data-rotate="true"><img src="images/lib-book-1.jpg" alt="Walking in Victory" class="active"><img src="images/lib-book-2.jpg" alt="Walking in Victory" loading="lazy"></div><div class="lib-title">Walking in Victory</div><div class="lib-desc">The featured book.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/Angelic-Ministry.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/spoken_word.png" alt="Angelic Ministry" class="active"></div><div class="lib-title">Angelic Ministry</div><div class="lib-desc">The ministry of angels in Scripture.</div></a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/Faith-That-Moves-Mountains.html" class="lib-card" target="_blank"><div class="lib-image-wrap"><img src="images/spoken_word.png" alt="Faith That Moves Mountains" class="active"></div><div class="lib-title">Faith That Moves Mountains</div><div class="lib-desc">Believing God for the impossible.</div></a>
             </div>
         </section>
 
@@ -590,20 +592,22 @@ html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
                 <p id="newsletterMessage" style="margin-top: 0.75rem; font-size: 0.9rem;"></p>
             </div>
             <div class="footer-tabs">
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/bible.html" class="footer-tab">Bible</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/index.html" class="footer-tab">Study</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/women.html" class="footer-tab">Women</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/leadership.html" class="footer-tab">Leadership</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/men.html" class="footer-tab">Men</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/apostles.html" class="footer-tab">Apostles</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/body.html" class="footer-tab">Body</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/saints.html" class="footer-tab">Saints</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/covenants.html" class="footer-tab">Covenants</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spirit.html" class="footer-tab">Spirit</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/prayer.html" class="footer-tab">Prayer</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/sacrifice.html" class="footer-tab">Sacrifice</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/Experienced_Deliverance.html" class="footer-tab" target="_blank" rel="noopener">🌿 Experienced Deliverance</a>
-                <a href="https://safarisoftwares-code.github.io/Bible-Study-Helper/spokenword.html" class="footer-tab">Spoken Word</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/bible.html" class="footer-tab">Bible</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/index.html" class="footer-tab">Study</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/women.html" class="footer-tab">Women</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/leadership.html" class="footer-tab">Leadership</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/men.html" class="footer-tab">Men</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/apostles.html" class="footer-tab">Apostles</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/body.html" class="footer-tab">Body</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/saints.html" class="footer-tab">Saints</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/covenants.html" class="footer-tab">Covenants</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/spirit.html" class="footer-tab">Spirit</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/prayer.html" class="footer-tab">Prayer</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/sacrifice.html" class="footer-tab">Sacrifice</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/Experienced_Deliverance.html" class="footer-tab" target="_blank" rel="noopener">🌿 Experienced Deliverance</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/spokenword.html" class="footer-tab">Spoken Word</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/Angelic-Ministry.html" class="footer-tab">Angelic Ministry</a>
+                <a href="https://biblestudy.heavenlywonders.co.ke/Faith-That-Moves-Mountains.html" class="footer-tab">Faith That Moves Mountains</a>
                 <a href="#book" class="footer-tab" style="color: var(--gold);">The Book</a>
                 <a href="sermons.html" class="footer-tab" style="background: #c9a227; color: #1e2f2e; font-weight: 700;">▶ Sermons</a>
                 <a href="prayer.html" class="footer-tab" style="color: var(--gold);">🙏 Prayer Requests</a>
